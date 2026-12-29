@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
+<script>try{var __t=localStorage.getItem("tgcloud_theme");document.documentElement.setAttribute("data-theme",__t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <link rel="icon" href="data:,">
 <title>MEHEDI'S Telegram Cloud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -632,6 +633,141 @@ body[data-view="drive"] .grid.filerows{display:block}
 body[data-view="drive"] .empty,body[data-view="folders"] .empty{padding:56px 16px;text-align:left}
 body[data-view="drive"] #queue,body[data-view="folders"] #queue{margin-top:4px}
 body[data-view="drive"] #loadMoreBtn,body[data-view="folders"] #loadMoreBtn{margin-top:22px}
+
+/* ===== UnLim-style menu + settings pages + theme ===== */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light;
+  --bg:#f4f7f9; --card:#ffffff; --ink:#17242c; --muted:#63737d; --line:#dde6eb;
+  --blue:#0b84c4; --blue-dark:#0b6ea3; --blue-soft:#d9eef8; --green:#178a5c;
+  --amber-bg:#fff6e0; --amber-line:#e8c96a; --amber-ink:#6b5310;
+  --red:#c93a3a; --red-bg:#fdecec; --chip:#e6edf1; --shadow:0 8px 28px rgba(20,60,90,.13);
+  --gold:#d99a06;
+}
+html[data-theme="light"] .btn{background:#ffffff}
+html[data-theme="light"] .btn.primary{background:var(--blue);color:#fff}
+html[data-theme="light"] .btn.danger{background:var(--red);color:#fff}
+html[data-theme="light"] .folder-card{background:#eef3f6}
+html[data-theme="light"] .upload-box{background:var(--card)}
+html[data-theme="light"] #topUploadBtn{background:#e3f2f9;color:#0b5d84}
+html[data-theme="light"] .searchwrap input{background:#e2eaef;color:var(--ink)}
+html[data-theme="light"] .searchwrap input::placeholder{color:#71838d}
+html[data-theme="light"] .searchwrap input:focus{background:#ffffff}
+html[data-theme="light"] .search-ic{color:#5b6e78}
+html[data-theme="light"] #searchClear{background:rgba(20,50,70,.08)}
+html[data-theme="light"] .gal-cell{background:#e2eaef}
+html[data-theme="light"] body.logged-in .fab{background:var(--blue-soft);color:var(--blue-dark);
+  box-shadow:0 6px 22px rgba(11,87,208,.25)}
+html[data-theme="light"] body.logged-in .bottomnav{background:#ffffff;border-top-color:var(--line)}
+html[data-theme="light"] .bn-item{color:#71838d}
+html[data-theme="light"] .bn-item.active{color:var(--ink)}
+html[data-theme="light"] .frow:hover,html[data-theme="light"] .filerow:hover{background:#eef3f6}
+html[data-theme="light"] .frow:active,html[data-theme="light"] .filerow:active{background:#e2eaef}
+html[data-theme="light"] .frow-count,html[data-theme="light"] .filerow-meta{color:var(--muted)}
+html[data-theme="light"] .filerow .filerow-thumb{background:#e2eaef}
+html[data-theme="light"] body[data-view="drive"] .breadcrumb button,
+html[data-theme="light"] body[data-view="folders"] .breadcrumb button{color:#42545f}
+html[data-theme="light"] body[data-view="drive"] .breadcrumb .crumb-cur,
+html[data-theme="light"] body[data-view="folders"] .breadcrumb .crumb-cur{color:#0e7c8c}
+html[data-theme="light"] .sort-divider{background:#c3d2da}
+html[data-theme="light"] .sort-field-btn svg{color:#5b6e78}
+html[data-theme="light"] .crumb-folder-ic{color:#8aa0ab}
+html[data-theme="light"] .menu-ic{background:#d7eef7;color:#0b7ea8}
+html[data-theme="light"] .menu-item.danger .menu-ic{background:#fbe3e3;color:var(--red)}
+html[data-theme="light"] input[type=text],html[data-theme="light"] input[type=tel],
+html[data-theme="light"] input[type=password],html[data-theme="light"] select{background:#ffffff}
+html[data-theme="light"] .thumb{background:var(--chip)}
+
+/* menu / sub pages: no search topbar, own header */
+body.logged-in[data-view="menu"] .topbar,
+body.logged-in[data-view="storage"] .topbar,
+body.logged-in[data-view="guide"] .topbar,
+body.logged-in[data-view="sync"] .topbar,
+body.logged-in[data-view="searchopt"] .topbar,
+body.logged-in[data-view="downloads"] .topbar,
+body.logged-in[data-view="duplicates"] .topbar,
+body.logged-in[data-view="about"] .topbar,
+body.logged-in[data-view="desktop"] .topbar{display:none}
+body[data-view="sync"] .fab,body[data-view="searchopt"] .fab,
+body[data-view="downloads"] .fab,body[data-view="duplicates"] .fab,
+body[data-view="about"] .fab,body[data-view="desktop"] .fab,
+body[data-view="storage"] .fab{display:none}
+body.logged-in[data-view="menu"] .wrap,body.logged-in[data-view="sync"] .wrap,
+body.logged-in[data-view="searchopt"] .wrap,body.logged-in[data-view="downloads"] .wrap,
+body.logged-in[data-view="duplicates"] .wrap,body.logged-in[data-view="about"] .wrap,
+body.logged-in[data-view="desktop"] .wrap{max-width:760px;padding:10px 18px 124px}
+.menu-head{display:flex;align-items:center;gap:12px;padding:8px 2px 18px}
+.menu-head .app-name{flex:1;min-width:0;font-size:25px;font-weight:600;line-height:1.3}
+#themeToggle{width:50px;height:50px;border-radius:50%;border:0;background:transparent;
+  color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+#themeToggle:active{background:var(--chip)}
+#themeToggle svg{width:29px;height:29px}
+.menu-group{background:var(--card);border:1px solid var(--line);border-radius:22px;
+  overflow:hidden;margin-bottom:18px;padding:6px 0}
+.menu-group .menu-item{border-top:0;padding:13px 18px;gap:16px;min-height:72px}
+.menu-item .mtitle{display:block;font-size:19px;font-weight:500;line-height:1.35}
+.menu-item .msub{font-size:14.5px;margin-top:1px}
+.menu-ic{width:54px;height:54px;border-radius:50%;background:#1d343e;color:#35b6e9;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.menu-ic svg{width:27px;height:27px;color:inherit}
+.menu-item.danger .menu-ic{background:#3a2323;color:#f08a7a}
+.menu-item .chev{display:none}
+.menu-account{padding:2px 4px 16px}
+.menu-storage{border-radius:22px;margin-bottom:18px}
+
+/* sub pages */
+.sub-head{display:flex;align-items:center;gap:10px;padding:8px 0 16px}
+.sub-back{width:48px;height:48px;border-radius:50%;border:0;background:transparent;
+  color:var(--ink);font-size:26px;line-height:1;flex:none;display:flex;align-items:center;justify-content:center}
+.sub-back:active{background:var(--chip)}
+.sub-head h1{font-size:24px;font-weight:600;margin:0}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:22px;
+  overflow:hidden;margin-bottom:18px;padding:6px 0}
+.set-row{display:flex;align-items:center;gap:16px;padding:15px 18px;min-height:70px}
+.set-row .stext{flex:1;min-width:0}
+.set-row .stitle{display:block;font-size:18px;font-weight:500;line-height:1.4}
+.set-row .ssub{display:block;color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:2px}
+button.set-row{width:100%;text-align:left;border:0;background:transparent;color:var(--ink)}
+button.set-row:active{background:var(--chip)}
+.switch{width:58px;height:34px;border-radius:999px;border:2px solid var(--muted);
+  background:transparent;position:relative;flex:none;padding:0;transition:background .18s,border-color .18s}
+.switch::after{content:"";position:absolute;top:50%;left:4px;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:50%;background:var(--muted);transition:left .18s,background .18s}
+.switch.on{background:var(--blue);border-color:var(--blue)}
+.switch.on::after{left:28px;background:#fff}
+@media (prefers-reduced-motion: reduce){.switch,.switch::after{transition:none}}
+.sub-note{color:var(--muted);font-size:15px;line-height:1.6;padding:2px 6px 14px}
+.sub-actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.sub-actions .btn{flex:1;min-width:170px;min-height:52px;border-radius:14px}
+.dl-row{display:flex;align-items:center;gap:14px;padding:13px 18px}
+.dl-row .dic{font-size:26px;flex:none;width:34px;text-align:center}
+.dl-row .dmain{flex:1;min-width:0}
+.dl-row .dname{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-row .dmeta{display:block;color:var(--muted);font-size:14px}
+.dup-group{margin-bottom:18px}
+.dup-head{padding:14px 18px 6px;font-weight:700;font-size:16.5px;word-break:break-all}
+.dup-head .dsub{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:2px}
+.dup-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;
+  background:transparent;color:var(--ink);padding:11px 18px;min-height:58px}
+.dup-row:active{background:var(--chip)}
+.dup-check{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--muted);flex:none;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
+.dup-row.picked .dup-check{background:var(--red);border-color:var(--red)}
+.dup-row .dmain{flex:1;min-width:0}
+.dup-row .dname{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dup-row .dmeta{display:block;color:var(--muted);font-size:14px}
+.keep-badge{background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;
+  padding:2px 11px;font-size:13px;font-weight:700;flex:none}
+html[data-theme="light"] .keep-badge{color:var(--blue-dark)}
+.faq{padding:6px 18px 12px}
+.faq h2{font-size:18px;margin:18px 0 6px}
+.faq p{color:var(--muted);margin:0 0 8px;line-height:1.65}
+.faq p b{color:var(--ink)}
+.link-box{background:var(--chip);border-radius:14px;padding:14px 16px;word-break:break-all;
+  font-weight:600;margin:0 18px 14px}
+.guide-back{margin-bottom:12px}
+body:not(.logged-in) .guide-back{display:none}
+.set-row .chev{color:var(--muted);font-size:22px;flex:none}
+
 </style>
 <script src="config.js"></script>
 </head>
@@ -812,6 +948,10 @@ body[data-view="drive"] #loadMoreBtn,body[data-view="folders"] #loadMoreBtn{marg
 
   <!-- ============ MENU TAB ============ -->
   <section id="panelMenu" hidden>
+    <div class="menu-head">
+      <div class="app-name">MEHEDI'S Telegram Cloud</div>
+      <button id="themeToggle" type="button" aria-label="থিম বদলাও"></button>
+    </div>
     <div class="menu-account">
       <div class="menu-avatar" id="menuAvatar">?</div>
       <div style="min-width:0">
@@ -820,40 +960,74 @@ body[data-view="drive"] #loadMoreBtn,body[data-view="folders"] #loadMoreBtn{marg
       </div>
     </div>
     <div class="menu-storage" id="menuStorage"></div>
-    <div class="menu-list">
-      <button class="menu-item" data-nav="starred" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <span class="mlabel">প্রিয়</span><span class="chev">›</span>
-      </button>
-      <button class="menu-item" data-nav="recent" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="mlabel">সাম্প্রতিক</span><span class="chev">›</span>
-      </button>
-      <button class="menu-item" data-nav="folders" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <span class="mlabel">ফোল্ডারসমূহ</span><span class="chev">›</span>
+    <div class="menu-group">
+      <button class="menu-item" data-nav="sync" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12a8 8 0 0 1 2.3-5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">সিঙ্ক্রোনাইজেশন</span><span class="msub">সেটিংস ও পছন্দ</span></span>
       </button>
       <button class="menu-item" data-nav="storage" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .9-8.5A6 6 0 0 0 6.4 8.6 4.8 4.8 0 0 0 7 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <span class="mlabel">হিসাব<span class="msub">মোট আকার আর সবচেয়ে বড় ফাইল</span></span><span class="chev">›</span>
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.4" stroke-dasharray="40 14" stroke-linecap="round" transform="rotate(-60 12 12)"/></svg></span>
+        <span class="mlabel"><span class="mtitle">ডেটা ও স্টোরেজ</span><span class="msub">জায়গা খালি করো</span></span>
+      </button>
+      <button class="menu-item" data-nav="searchopt" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 3.5h4M10.8 3.5v5.2L5.6 18a2 2 0 0 0 1.8 3h9.2a2 2 0 0 0 1.8-3L13.2 8.7V3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14.5h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">সার্চ অপটিমাইজেশন</span><span class="msub">খোঁজা আরও নির্ভুল করো</span></span>
+      </button>
+      <button class="menu-item" data-nav="downloads" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16.5v2A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">ডাউনলোড ম্যানেজার</span><span class="msub">ডাউনলোডের ইতিহাস</span></span>
+      </button>
+    </div>
+    <div class="menu-group">
+      <button class="menu-item" data-nav="starred" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">প্রিয়</span></span>
+      </button>
+      <button class="menu-item" data-nav="recent" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">সাম্প্রতিক</span></span>
+      </button>
+      <button class="menu-item" data-nav="folders" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">ফোল্ডারসমূহ</span></span>
       </button>
       <button class="menu-item" id="menuRefreshBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="mlabel">আবার লোড করো</span><span class="chev">›</span>
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12a8 8 0 0 1 2.3-5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">আবার লোড করো</span><span class="msub">টেলিগ্রাম থেকে নতুন তালিকা আনো</span></span>
       </button>
       <button class="menu-item" data-nav="guide" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 18V6.5" stroke="currentColor" stroke-width="1.8"/></svg>
-        <span class="mlabel">সহজ গাইড</span><span class="chev">›</span>
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 18V6.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span class="mlabel"><span class="mtitle">সহজ গাইড</span></span>
+      </button>
+    </div>
+    <div class="menu-group">
+      <button class="menu-item" data-nav="desktop" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5" stroke="currentColor" stroke-width="1.9"/><path d="M2.5 19.5h19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">ডেস্কটপ</span><span class="msub">ওয়েব সংস্করণ</span></span>
+      </button>
+      <button class="menu-item" data-nav="about" type="button">
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/></svg></span>
+        <span class="mlabel"><span class="mtitle">অ্যাপ সম্পর্কে</span><span class="msub">প্রশ্নোত্তর ও গোপনীয়তা</span></span>
       </button>
       <button class="menu-item danger" id="menuLogoutBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h3.5A1.5 1.5 0 0 1 19 5.5v13A1.5 1.5 0 0 1 17.5 20H14M10 8l-4 4 4 4M6.5 12H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="mlabel">লগআউট</span><span class="chev">›</span>
+        <span class="menu-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+        <span class="mlabel"><span class="mtitle">লগআউট</span></span>
       </button>
     </div>
   </section>
 
+  <!-- ============ SETTINGS SUB-PAGES ============ -->
+  <section id="panelSub" hidden>
+    <div class="sub-head">
+      <button class="sub-back" id="subBackBtn" type="button" aria-label="মেনুতে ফিরে যাও">←</button>
+      <h1 id="subTitle"></h1>
+    </div>
+    <div id="subContent"></div>
+  </section>
+
   <!-- ============ GUIDE TAB ============ -->
   <section id="panelGuide" hidden>
+    <button class="btn small guide-back" data-nav="menu" type="button">← মেনু</button>
     <div class="card guide">
       <h2>MEHEDI'S Telegram Cloud আসলে কী? (একদম সহজ করে)</h2>
       <div class="analogy">মনে করো, টেলিগ্রামে তোমার নিজের একটা ছোট্ট ঘর আছে। ঘরটার নাম <b>Saved Messages</b>। ওখানে তুমি নিজেকেই ছবি, ভিডিও, ফাইল পাঠিয়ে রাখতে পারো। এই অ্যাপটা নিজে কোনো গুদাম বানায়নি — এটা শুধু ওই ঘরের সামনে একটা <b>সাজানো দরজা</b>। তুমি এখানে ফাইল দিলে ফাইলটা গিয়ে জমা হয় তোমার টেলিগ্রামের ওই ঘরে। তাই জায়গাটা ফ্রি, কারণ গুদামটা টেলিগ্রামের।</div>
@@ -895,7 +1069,7 @@ body[data-view="drive"] #loadMoreBtn,body[data-view="folders"] #loadMoreBtn{marg
       <ul>
         <li><b>গ্যালারি</b> — হোম পর্দা। ছবি-ভিডিও তারিখ অনুযায়ী সারি সারি দেখাবে, উপরে খোঁজার বাক্স আর আপলোড বাটন। ছবিতে চাপ দিলেই বড় হয়ে খুলবে।</li>
         <li><b>ফাইল</b> — একদম পরিষ্কার তালিকা: উপরে পথ আর <b>সাজাও</b> (নাম/তারিখ/আকার, ↑↓ দিয়ে দিক বদলানো যায়), তার নিচে ফোল্ডার, তার নিচে ফাইল। ফোল্ডারে চাপ দিলে ভেতরে ঢুকবে, ফাইলের <b>⋮</b>-তে সব কাজ, লম্বা চাপে বাছাই। উপরের ডানদিকের <b>⋮</b>-তে নতুন ফোল্ডার, বেছে নাও আর আবার লোড।</li>
-        <li><b>মেনু</b> — প্রিয়, সাম্প্রতিক, ফোল্ডারসমূহ, হিসাব, সহজ গাইড আর লগআউট এখানে।</li>
+        <li><b>মেনু</b> — উপরে অ্যাপের নাম আর ডার্ক/লাইট থিমের বাটন। সিঙ্ক্রোনাইজেশন, ডেটা ও স্টোরেজ, সার্চ অপটিমাইজেশন, ডাউনলোড ম্যানেজার, প্রিয়, সাম্প্রতিক, ফোল্ডারসমূহ, সহজ গাইড, ডেস্কটপ, অ্যাপ সম্পর্কে আর লগআউট এখানে।</li>
       </ul>
       <h2>আর যা যা আছে</h2>
       <ul>
@@ -904,7 +1078,9 @@ body[data-view="drive"] #loadMoreBtn,body[data-view="folders"] #loadMoreBtn{marg
         <li>প্রতিটা ফাইলের <b>⋮</b> বাটনে সব কাজ: খোলো, ডাউনলোড, বিস্তারিত, নাম বদলাও, ফোল্ডারে সরাও, প্রিয়, <b>কপি বানাও</b>, মুছো।</li>
         <li><b>কপি বানাও</b> চাপলে একই ফাইলের আরেকটা কপি Saved Messages-এ জমা হবে, নামের শেষে “(কপি)” লেখা থাকবে। বড় ফাইলে কপি হতে সময় লাগবে, কারণ ফাইলটা নামিয়ে আবার ওঠাতে হয়।</li>
         <li><b>বিস্তারিত</b>-তে ফাইলের নাম, আসল নাম, ধরন, আকার, তারিখ আর কোন ফোল্ডারে আছে — সব দেখা যাবে।</li>
-        <li><b>মেনু</b>-তে হিসাবের সারাংশ, আর <b>মেনু → হিসাব</b>-এ দেখাবে লোড হওয়া ফাইলগুলোর মোট আকার, ছবি-ভিডিও-ফাইল আলাদা করে, আর সবচেয়ে বড় ফাইলগুলো। টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না, তাই এখানে “কতটুকু বাকি” বলে কিছু নেই।</li>
+        <li><b>মেনু</b>-তে হিসাবের সারাংশ, আর <b>মেনু → ডেটা ও স্টোরেজ</b>-এ দেখাবে লোড হওয়া ফাইলগুলোর মোট আকার, ছবি-ভিডিও-ফাইল আলাদা করে, আর সবচেয়ে বড় ফাইলগুলো (⋮ থেকে মুছলেই জায়গা খালি)। টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না, তাই এখানে “কতটুকু বাকি” বলে কিছু নেই।</li>
+        <li><b>মেনু → সিঙ্ক্রোনাইজেশন</b>-এ তিনটা সুইচ: <b>অটো রিফ্রেশ</b> (অ্যাপে ফিরলে নতুন ফাইল নিজে লোড), <b>অটো অ্যালবাম</b> (গ্যালারি তারিখের বদলে ফোল্ডারের নাম অনুযায়ী ভাগ), <b>সার্চ ইনডেক্স</b> (খোঁজা দ্রুত করতে নামের তালিকা এই ব্রাউজারে রাখা)। ওখান থেকেই <b>ডুপ্লিকেট</b> খুঁজে বাড়তি কপি মোছা যায়, আর একবারে পুরো ফোল্ডার আপলোড করা যায়।</li>
+        <li><b>মেনু → ডাউনলোড ম্যানেজার</b>-এ এই ব্রাউজার থেকে ডাউনলোড করা ফাইলের ইতিহাস থাকে। <b>মেনু → ডেস্কটপ</b>-এ কম্পিউটারে খোলার লিংক, <b>অ্যাপ সম্পর্কে</b>-তে প্রশ্নোত্তর আর গোপনীয়তার কথা।</li>
         <li>উপরের <b>খোঁজার বাক্সে</b> নাম লিখলে সব ফোল্ডারে একসঙ্গে খুঁজবে।</li>
       </ul>
 
@@ -1075,7 +1251,9 @@ function el(tag, cls, text){
 }
 var LS = { id:"tgcloud_api_id", hash:"tgcloud_api_hash", session:"tgcloud_session",
            phone:"tgcloud_phone", folders:"tgcloud_folders",
-           view:"tgcloud_view", sort:"tgcloud_sort" };
+           view:"tgcloud_view", sort:"tgcloud_sort", theme:"tgcloud_theme",
+           settings:"tgcloud_settings", downloads:"tgcloud_downloads",
+           index:"tgcloud_search_index" };
 function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
@@ -1120,6 +1298,32 @@ var sortMode = lsGet(LS.sort) || "name";
 if(["new","old","name","namedesc","big","small"].indexOf(sortMode) < 0) sortMode = "name";
 var selectMode = false, selected = {};
 var loading = false, busy = false;
+var localSearch = false, searchIds = null, lastRefreshAt = 0;
+/* সেটিংস: এই ব্রাউজারেই মনে থাকে */
+var settings = { autoRefresh:true, autoAlbum:false, searchIndex:true };
+try{
+  var __savedSettings = JSON.parse(lsGet(LS.settings) || "{}");
+  ["autoRefresh","autoAlbum","searchIndex"].forEach(function(k){
+    if(typeof __savedSettings[k] === "boolean") settings[k] = __savedSettings[k];
+  });
+}catch(e){}
+function saveSettings(){ lsSet(LS.settings, JSON.stringify(settings)); }
+/* থিম: ডার্ক (স্বাভাবিক) / লাইট, এই ব্রাউজারে মনে থাকে */
+var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+function currentTheme(){
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  lsSet(LS.theme, theme);
+  var btn = $("themeToggle");
+  if(btn){
+    btn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
+    btn.setAttribute("aria-label", theme === "dark" ? "লাইট থিম চালু করো" : "ডার্ক থিম চালু করো");
+    btn.title = theme === "dark" ? "লাইট থিম" : "ডার্ক থিম";
+  }
+}
 /* থাম্বনেইলের ক্যাশ: message id -> object URL। তালিকা আবার লোড হলেও
    ছবি মনে থাকে, তাই ফিরে এলেই সঙ্গে সঙ্গে আসল ছবি দেখা যায়। */
 var thumbCache = new Map(), fullCache = new Map(), thumbFailed = new Map();
@@ -1249,15 +1453,17 @@ function registerFolder(path){
 }
 
 /* ---------- nav (Drive-ধাঁচের মেনু) ---------- */
+var SUB_VIEWS = ["sync","searchopt","downloads","duplicates","about","desktop"];
 function showPanel(name){
   $("panelFiles").hidden = name !== "files";
   $("panelGuide").hidden = name !== "guide";
   $("panelMenu").hidden = name !== "menu";
+  $("panelSub").hidden = name !== "sub";
 }
 function showTab(guide){ showPanel(guide ? "guide" : "files"); }
 function syncNav(){
   document.body.setAttribute("data-view", navView);
-  var menuViews = ["menu","starred","recent","folders","storage","guide"];
+  var menuViews = ["menu","starred","recent","folders","storage","guide"].concat(SUB_VIEWS);
   Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
     var v = b.getAttribute("data-nav");
     b.classList.toggle("active", v === navView ||
@@ -1269,6 +1475,7 @@ function setNav(view){
   navView = view;
   if(view === "guide"){ showPanel("guide"); syncNav(); window.scrollTo(0, 0); return; }
   if(view === "menu"){ showPanel("menu"); renderMenu(); syncNav(); window.scrollTo(0, 0); return; }
+  if(SUB_VIEWS.indexOf(view) >= 0){ showPanel("sub"); renderSub(view); syncNav(); window.scrollTo(0, 0); return; }
   showPanel("files");
   if(searchMode){ searchMode = false; $("searchInput").value = ""; syncSearchClear(); refreshList(); }
   if(view === "drive"){ viewFolder = ""; currentFilter = "all"; syncChips();
@@ -1313,7 +1520,7 @@ function moreSheet(){
 }
 function newSheet(){
   if(!client){ toast("আগে টেলিগ্রামে লগইন করো।"); return; }
-  if(navView === "menu" || navView === "guide"){
+  if(navView === "menu" || navView === "guide" || SUB_VIEWS.indexOf(navView) >= 0){
     navView = "gallery"; viewMode = "gallery"; lsSet(LS.view, viewMode);
     syncViewSeg(); showPanel("files"); syncNav(); renderList();
   }
@@ -1346,9 +1553,15 @@ $("newBtnFab").addEventListener("click", newSheet);
 $("topUploadBtn").addEventListener("click", newSheet);
 $("menuLogoutBtn").addEventListener("click", function(){ $("logoutBtn").click(); });
 $("menuRefreshBtn").addEventListener("click", function(){
-  searchMode = false; $("searchInput").value = ""; syncSearchClear();
+  searchMode = false; localSearch = false; searchIds = null;
+  $("searchInput").value = ""; syncSearchClear();
   setNav("gallery"); refreshList();
 });
+$("themeToggle").addEventListener("click", function(){
+  applyTheme(currentTheme() === "dark" ? "light" : "dark");
+  toast(currentTheme() === "light" ? "লাইট থিম চালু হয়েছে ☀️" : "ডার্ক থিম চালু হয়েছে 🌙");
+});
+$("subBackBtn").addEventListener("click", function(){ setNav("menu"); });
 
 /* ---------- dialog ---------- */
 var modalCleanup = null;
@@ -1542,6 +1755,7 @@ $("loginBtn").addEventListener("click", async function(){
 async function enterCloud(){
   var me = await client.getMe();
   var name = [me.firstName, me.lastName].filter(Boolean).join(" ") || me.username || "";
+  if(me.phone){ phoneNumber = "+" + String(me.phone).replace(/^\+/, ""); lsSet(LS.phone, phoneNumber); }
   setStatus("যুক্ত আছো" + (name ? " — " + name : ""), "on");
   $("connectCard").hidden = true;
   $("cloudArea").hidden = false;
@@ -1568,7 +1782,8 @@ $("logoutBtn").addEventListener("click", function(){
       thumbQueue = []; thumbPending.clear();
       if(thumbObserver) thumbObserver.disconnect();
       client = null; items = []; folders = []; offsetId = 0; exhausted = false;
-      searchMode = false; viewFolder = ""; navView = "gallery"; viewMode = "gallery";
+      searchMode = false; localSearch = false; searchIds = null;
+      viewFolder = ""; navView = "gallery"; viewMode = "gallery";
       selectMode = false; selected = {}; syncSearchClear();
       document.body.classList.remove("logged-in");
       $("searchWrap").hidden = true; $("topSpacer").hidden = false;
@@ -1646,9 +1861,11 @@ async function fetchBatch(){
     var it = itemFromMessage(m);
     if(it){
       registerFolder(it.folder);
+      if(searchMode && searchIds) searchIds[it.id] = true;
       if(!items.some(function(x){ return x.id === it.id; })){ items.push(it); added++; }
     }
   });
+  saveSearchIndex();
   return added;
 }
 
@@ -1657,12 +1874,15 @@ async function refreshList(){
   loading = true;
   $("refreshBtn").disabled = true;
   showErr($("listErr"), "");
-  items = []; offsetId = 0; exhausted = false; selected = {};
+  if(searchMode){ searchIds = {}; }
+  else { items = []; searchIds = null; }
+  offsetId = 0; exhausted = false; selected = {};
   thumbFailed.clear(); /* আবার লোড চাপলে ব্যর্থ থাম্বনেইলও আরেকবার চেষ্টা হবে */
   renderList("লোড হচ্ছে…");
   try{
     var batches = 0;
-    while(items.length < 20 && !exhausted && batches < 4){
+    while((searchMode ? Object.keys(searchIds || {}).length : items.length) < 20 &&
+          !exhausted && batches < 4){
       await fetchBatch(); batches++;
     }
     saveSession();
@@ -1670,6 +1890,7 @@ async function refreshList(){
     showErr($("listErr"), friendlyError(e));
   }finally{
     loading = false; $("refreshBtn").disabled = false;
+    lastRefreshAt = Date.now();
     renderList();
     if(uploadAnyDone && !uploadsBusy()) maybeFinishUploads();
   }
@@ -1679,7 +1900,8 @@ async function refreshList(){
    ফাইলগুলো পুরনো ফোল্ডারেই থেকে যেত। */
 async function ensureAllLoaded(onProgress){
   if(searchMode){
-    searchMode = false; $("searchInput").value = "";
+    searchMode = false; localSearch = false; searchIds = null;
+    $("searchInput").value = ""; syncSearchClear();
     items = []; offsetId = 0; exhausted = false; selected = {};
   }
   var batches = 0;
@@ -1691,7 +1913,8 @@ async function ensureAllLoaded(onProgress){
 }
 
 $("refreshBtn").addEventListener("click", function(){
-  searchMode = false; $("searchInput").value = ""; syncSearchClear(); refreshList();
+  searchMode = false; localSearch = false; searchIds = null;
+  $("searchInput").value = ""; syncSearchClear(); refreshList();
 });
 $("loadMoreBtn").addEventListener("click", async function(){
   if(loading) return; loading = true; this.disabled = true; this.textContent = "লোড হচ্ছে…";
@@ -1705,13 +1928,41 @@ $("loadMoreBtn").addEventListener("click", async function(){
   }
 });
 
+function queryMatches(it, q){
+  q = q.toLowerCase();
+  return it.name.toLowerCase().indexOf(q) >= 0 ||
+         (it.folder || "").toLowerCase().indexOf(q) >= 0;
+}
 async function doSearch(){
-  if(navView === "menu" || navView === "guide"){
+  if(navView === "menu" || navView === "guide" || SUB_VIEWS.indexOf(navView) >= 0){
     navView = "gallery"; viewMode = "gallery"; lsSet(LS.view, viewMode);
     syncViewSeg(); showPanel("files"); syncNav();
   }
   var q = $("searchInput").value.trim();
-  searchMode = !!q;
+  if(!q){
+    searchMode = false; localSearch = false; searchIds = null;
+    await refreshList();
+    return;
+  }
+  searchMode = true;
+  if(settings.searchIndex && items.length){
+    /* আগে লোড হওয়া ফাইল থেকে সঙ্গে সঙ্গে ফলাফল দেখাই;
+       ইনডেক্স বললে সব মিল লোড হয়েই আছে, সার্ভারে যাওয়ার দরকার নেই। */
+    localSearch = true; searchIds = null;
+    renderList();
+    var idx = readSearchIndex();
+    var idxMatches = idx ? idx.entries.filter(function(e){
+      return e.name.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
+             (e.folder || "").toLowerCase().indexOf(q.toLowerCase()) >= 0;
+    }) : [];
+    var loadedIds = {};
+    items.forEach(function(it){ loadedIds[it.id] = true; });
+    if(exhausted || (idxMatches.length &&
+        idxMatches.every(function(e){ return loadedIds[e.id]; }))){
+      return;
+    }
+  }
+  localSearch = false;
   await refreshList();
 }
 $("searchBtn").addEventListener("click", doSearch);
@@ -1966,6 +2217,7 @@ function deleteItemsDialog(list, after){
         if(fullCache.has(id)){ URL.revokeObjectURL(fullCache.get(id)); fullCache.delete(id); }
         thumbFailed.delete(id); thumbPending.delete(id);
       });
+      removeFromSearchIndex(ids);
       toast(bn(ids.length) + "টা ফাইল মুছে গেছে।");
       if(after) after(); else renderList();
     }, true);
@@ -2176,7 +2428,12 @@ function recentFirst(list){
   return list.slice().sort(function(a,b){ return b.date - a.date || b.id - a.id; });
 }
 function baseVisible(){
+  var q = searchMode ? $("searchInput").value.trim() : "";
   return items.filter(function(it){
+    if(searchMode && q){
+      if(localSearch){ if(!queryMatches(it, q)) return false; }
+      else if(searchIds && !searchIds[it.id]) return false;
+    }
     if(!searchMode && navView === "drive" && it.folder !== viewFolder) return false;
     if(navView === "starred" || currentFilter === "fav") return it.fav &&
       (currentFilter === "fav" || currentFilter === "all" || it.type === currentFilter);
@@ -2367,7 +2624,14 @@ function renderSummary(){
   legend.appendChild(favItem);
   box.appendChild(legend);
   box.appendChild(el("div", "muted small-text",
-    "টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না — এটা শুধু লোড হওয়া ফাইলগুলোর হিসাব। একটা ফাইল সর্বোচ্চ ২ GB।"));
+    "টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না — এটা শুধু লোড হওয়া ফাইলগুলোর হিসাব। একটা ফাইল সর্বোচ্চ ২ GB। নিচে সবচেয়ে বড় ফাইলগুলো — ⋮ মেনু থেকে মুছলেই জায়গা খালি হবে।"));
+  var entryRow = el("div", "sub-actions");
+  var dupBtn = el("button", "btn", "⧉ ডুপ্লিকেট খুঁজো"); dupBtn.type = "button";
+  dupBtn.addEventListener("click", function(){ setNav("duplicates"); });
+  var dlBtn = el("button", "btn", "⬇ ডাউনলোড ম্যানেজার"); dlBtn.type = "button";
+  dlBtn.addEventListener("click", function(){ setNav("downloads"); });
+  entryRow.appendChild(dupBtn); entryRow.appendChild(dlBtn);
+  box.appendChild(entryRow);
   if(!exhausted && !searchMode){
     var btn = el("button", "btn small", "সব ফাইল লোড করে পুরো হিসাব দেখাও");
     btn.type = "button"; btn.style.alignSelf = "flex-start";
@@ -2473,7 +2737,7 @@ function renderBreadcrumb(loadingText){
     return;
   }
   var titles = { recent:"সাম্প্রতিক", starred:"★ প্রিয়",
-                 gallery:"গ্যালারি", storage:"হিসাব" };
+                 gallery:"গ্যালারি", storage:"ডেটা ও স্টোরেজ" };
   crumb(titles[navView] || "আমার ড্রাইভ", null, true);
 }
 function renderList(loadingText){
@@ -2733,9 +2997,21 @@ function dayLabel(sec){
   return fmtDate(sec);
 }
 function renderGallery(container, visible){
+  var ordered = visible;
+  if(settings.autoAlbum){
+    /* অটো অ্যালবাম: তারিখের বদলে ফোল্ডারের নাম অনুযায়ী ভাগ */
+    ordered = visible.slice().sort(function(a, b){
+      var fa = a.folder || "\uffff", fb = b.folder || "\uffff";
+      if(fa !== fb) return fa.localeCompare(fb, "bn");
+      return b.date - a.date || b.id - a.id;
+    });
+  }
   var lastLabel = null, grid = null;
-  visible.forEach(function(it, idx){
-    var label = dayLabel(it.date);
+  ordered.forEach(function(it, idx){
+    var label = settings.autoAlbum
+      ? (it.folder ? folderPretty(it.folder) : "ফোল্ডার ছাড়া") +
+        " • " + bn(ordered.filter(function(x){ return (x.folder || "") === (it.folder || ""); }).length) + "টা"
+      : dayLabel(it.date);
     if(label !== lastLabel){
       lastLabel = label;
       container.appendChild(el("div", "gal-head", label));
@@ -2749,7 +3025,7 @@ function renderGallery(container, visible){
     if(selectMode) cell.appendChild(el("span", "check", selected[it.id] ? "✓" : ""));
     cell.addEventListener("click", function(){
       if(selectMode) toggleSelect(it);
-      else openViewer(visible, idx);
+      else openViewer(ordered, idx);
     });
     grid.appendChild(cell);
   });
@@ -3190,6 +3466,7 @@ async function downloadItem(it, btn, dlBar, onStatus){
     a.href = url; a.download = it.name;
     document.body.appendChild(a); a.click(); a.remove();
     if(url !== it.fullUrl) setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    recordDownload(it);
     report(100, "হয়ে গেছে ✓ ফোনের Downloads-এ দেখো।", "good");
   }catch(e){
     report(null, friendlyError(e), "bad");
@@ -4036,7 +4313,472 @@ async function runUploadJob(job){
 }
 
 
+/* ---------- সার্চ ইনডেক্স (এই ব্রাউজারে) ----------
+   ফাইলের নাম-ফোল্ডারের হালকা তালিকা ফোনে রাখা হয়, যাতে খুঁজলেই
+   সঙ্গে সঙ্গে ফলাফল আসে। ইনডেক্সটা অ্যাকাউন্টের নম্বর দিয়ে আলাদা
+   করা — অন্য অ্যাকাউন্টে ঢুকলে আগেরটার ইনডেক্স ব্যবহার হবে না। */
+function indexPhone(){ return phoneNumber || lsGet(LS.phone) || ""; }
+function readSearchIndex(){
+  try{
+    var raw = JSON.parse(lsGet(LS.index) || "null");
+    if(!raw || !Array.isArray(raw.entries)) return null;
+    if(raw.phone && indexPhone() && raw.phone !== indexPhone()) return null;
+    return raw;
+  }catch(e){ return null; }
+}
+function writeSearchIndex(entries){
+  var payload = { phone:indexPhone(), at:Date.now(), entries:entries.slice(0, 3000) };
+  try{ localStorage.setItem(LS.index, JSON.stringify(payload)); }
+  catch(e){
+    try{
+      payload.entries = payload.entries.slice(0, 1000);
+      localStorage.setItem(LS.index, JSON.stringify(payload));
+    }catch(e2){}
+  }
+}
+function saveSearchIndex(){
+  if(!settings.searchIndex || !items.length) return;
+  var byId = {};
+  if(!exhausted){
+    var old = readSearchIndex();
+    if(old) old.entries.forEach(function(e){ byId[e.id] = e; });
+  }
+  items.forEach(function(it){
+    byId[it.id] = { id:it.id, name:it.name, folder:it.folder || "",
+                    size:it.size || 0, date:it.date, type:it.type, fav:!!it.fav };
+  });
+  writeSearchIndex(Object.keys(byId).map(function(k){ return byId[k]; }));
+}
+function removeFromSearchIndex(ids){
+  var idx = readSearchIndex();
+  if(!idx) return;
+  var gone = {};
+  ids.forEach(function(id){ gone[id] = true; });
+  writeSearchIndex(idx.entries.filter(function(e){ return !gone[e.id]; }));
+}
+function clearSearchIndex(){ lsDel(LS.index); }
+
+/* ---------- ডাউনলোড ম্যানেজার (এই ব্রাউজারের ইতিহাস) ---------- */
+function readDownloads(){
+  try{
+    var arr = JSON.parse(lsGet(LS.downloads) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function recordDownload(it){
+  var list = readDownloads();
+  list.unshift({ name:it.name, size:it.size || 0, type:it.type, at:Date.now() });
+  lsSet(LS.downloads, JSON.stringify(list.slice(0, 200)));
+}
+
+/* ---------- ডুপ্লিকেট খোঁজা ----------
+   প্রথমে একই নাম + একই আকার; বাকিগুলোর মধ্যে একই আকার + একই
+   তারিখ হলে "সম্ভাব্য ডুপ্লিকেট"। প্রতিটা দলে সবচেয়ে পুরনোটা
+   রাখা হয়, বাকিগুলো আগে থেকে বাছাই করা থাকে — মুছতে চাইলে
+   নিজে নিশ্চিত করতে হয়। */
+function duplicateGroups(list){
+  var groups = [], used = {};
+  function collect(keyFn, kind){
+    var map = {};
+    list.forEach(function(it){
+      if(used[it.id] || !it.size) return;
+      var k = keyFn(it);
+      if(!k) return;
+      (map[k] = map[k] || []).push(it);
+    });
+    Object.keys(map).forEach(function(k){
+      var g = map[k];
+      if(g.length < 2) return;
+      g.sort(function(a, b){ return a.date - b.date || a.id - b.id; });
+      g.forEach(function(it){ used[it.id] = true; });
+      groups.push({ kind:kind, items:g });
+    });
+  }
+  collect(function(it){ return it.name.toLowerCase() + "|" + it.size; }, "same");
+  collect(function(it){ return it.size + "|" + it.date; }, "maybe");
+  groups.sort(function(a, b){
+    return (b.items.length - 1) * b.items[0].size -
+           (a.items.length - 1) * a.items[0].size;
+  });
+  return groups;
+}
+
+/* ---------- মেনুর ভেতরের পাতা ---------- */
+function setRow(title, sub, key, onChange){
+  var row = el("div", "set-row");
+  var text = el("span", "stext");
+  text.appendChild(el("span", "stitle", title));
+  if(sub) text.appendChild(el("span", "ssub", sub));
+  row.appendChild(text);
+  var sw = el("button", "switch" + (settings[key] ? " on" : ""));
+  sw.type = "button";
+  sw.setAttribute("role", "switch");
+  sw.setAttribute("aria-checked", settings[key] ? "true" : "false");
+  sw.setAttribute("aria-label", title);
+  sw.addEventListener("click", function(){
+    settings[key] = !settings[key];
+    saveSettings();
+    sw.classList.toggle("on", settings[key]);
+    sw.setAttribute("aria-checked", settings[key] ? "true" : "false");
+    if(onChange) onChange(settings[key]);
+  });
+  row.appendChild(sw);
+  return row;
+}
+function navRow(icon, title, sub, view){
+  var row = el("button", "set-row"); row.type = "button";
+  var ic = el("span", "menu-ic"); ic.innerHTML = icon;
+  row.appendChild(ic);
+  var text = el("span", "stext");
+  text.appendChild(el("span", "stitle", title));
+  if(sub) text.appendChild(el("span", "ssub", sub));
+  row.appendChild(text);
+  row.appendChild(el("span", "chev", "›"));
+  row.addEventListener("click", function(){ setNav(view); });
+  return row;
+}
+var DUP_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var FOLDER_UP_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 17v-5m0 0-2 2m2-2 2 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderSyncPage(box){
+  var card = el("div", "set-card");
+  card.appendChild(setRow("অটো রিফ্রেশ",
+    "অ্যাপে ফিরে এলে নতুন ফাইল নিজে নিজে লোড হবে", "autoRefresh"));
+  card.appendChild(setRow("অটো অ্যালবাম",
+    "ফোল্ডারের নাম অনুযায়ী গ্যালারিতে অ্যালবাম ভাগ হবে (বন্ধ থাকলে তারিখ অনুযায়ী)",
+    "autoAlbum", function(on){
+      toast(on ? "অটো অ্যালবাম চালু — গ্যালারি এখন ফোল্ডার অনুযায়ী সাজবে।"
+               : "অটো অ্যালবাম বন্ধ — গ্যালারি তারিখ অনুযায়ী সাজবে।");
+    }));
+  card.appendChild(setRow("সার্চ ইনডেক্স",
+    "ফাইলের নামের তালিকা এই ব্রাউজারে রেখে খোঁজা দ্রুত করা হবে",
+    "searchIndex", function(on){
+      if(on){ saveSearchIndex(); toast("সার্চ ইনডেক্স চালু হয়েছে।"); }
+      else { clearSearchIndex(); toast("সার্চ ইনডেক্স বন্ধ — রাখা তালিকাটা মুছে গেছে।"); }
+    }));
+  box.appendChild(card);
+
+  var dupCard = el("div", "set-card");
+  dupCard.appendChild(navRow(DUP_SVG, "ডুপ্লিকেট",
+    "একই ফাইলের বাড়তি কপি খুঁজে মুছো", "duplicates"));
+  box.appendChild(dupCard);
+
+  box.appendChild(el("div", "sub-note",
+    "ফোনের ফোল্ডার ব্যাকগ্রাউন্ডে নিজে নিজে আপলোড হওয়ার ব্যবস্থা ওয়েব অ্যাপে হয় না। " +
+    "তবে একবারে পুরো ফোল্ডার বেছে আপলোড করা যায় (কম্পিউটারে সবচেয়ে ভালো কাজ করে):"));
+  var actions = el("div", "sub-actions");
+  var upBtn = el("button", "btn primary", "📁 ফোল্ডার বেছে আপলোড করো");
+  upBtn.type = "button";
+  upBtn.addEventListener("click", function(){
+    if(!client){ toast("আগে টেলিগ্রামে লগইন করো।"); return; }
+    setNav("gallery");
+    $("folderInput").click();
+  });
+  actions.appendChild(upBtn);
+  box.appendChild(actions);
+}
+
+function renderSearchOptPage(box){
+  var card = el("div", "set-card");
+  card.appendChild(setRow("সার্চ ইনডেক্স",
+    "চালু থাকলে খুঁজলেই লোড হওয়া ফাইল থেকে সঙ্গে সঙ্গে ফলাফল আসবে",
+    "searchIndex", function(on){
+      if(on){ saveSearchIndex(); toast("সার্চ ইনডেক্স চালু হয়েছে।"); }
+      else { clearSearchIndex(); toast("সার্চ ইনডেক্স বন্ধ — রাখা তালিকাটা মুছে গেছে।"); }
+      renderSub("searchopt");
+    }));
+  box.appendChild(card);
+
+  var idx = readSearchIndex();
+  var info = el("div", "set-card");
+  var row = el("div", "set-row");
+  var text = el("span", "stext");
+  text.appendChild(el("span", "stitle", idx && idx.entries.length
+    ? "ইনডেক্সে " + bn(idx.entries.length) + "টা ফাইল আছে"
+    : "ইনডেক্স এখনো তৈরি হয়নি"));
+  text.appendChild(el("span", "ssub", idx && idx.at
+    ? "শেষ আপডেট: " + new Date(idx.at).toLocaleString("bn-BD")
+    : "ফাইল লোড হলেই ইনডেক্স নিজে নিজে তৈরি হবে"));
+  row.appendChild(text);
+  info.appendChild(row);
+  box.appendChild(info);
+
+  box.appendChild(el("div", "sub-note",
+    "ইনডেক্সে শুধু ফাইলের নাম, ফোল্ডার আর আকার থাকে — ফাইলের ভেতরের কিছু নয়, " +
+    "আর এটা শুধু এই ব্রাউজারেই থাকে। সব ফাইল ইনডেক্সে আনতে নিচের বাটন চাপো; " +
+    "ফাইল অনেক হলে একটু সময় লাগতে পারে।"));
+  var actions = el("div", "sub-actions");
+  var rebuild = el("button", "btn primary", "সব ফাইল লোড করে ইনডেক্স বানাও");
+  rebuild.type = "button";
+  rebuild.addEventListener("click", async function(){
+    if(!client){ toast("আগে টেলিগ্রামে লগইন করো।"); return; }
+    if(!settings.searchIndex){ toast("আগে উপরের সার্চ ইনডেক্স চালু করো।"); return; }
+    rebuild.disabled = true;
+    try{
+      var all = await ensureAllLoaded(function(n){
+        rebuild.textContent = "লোড হচ্ছে… " + bn(n) + "টা";
+      });
+      saveSearchIndex();
+      toast(all ? "ইনডেক্স তৈরি: " + bn(items.length) + "টা ফাইল।"
+                : "অনেক ফাইল, সব লোড হয়নি। ইনডেক্সে এখন " + bn(items.length) + "টা।");
+    }catch(e){ toast(friendlyError(e)); }
+    renderSub("searchopt");
+    renderList();
+  });
+  var clear = el("button", "btn danger", "ইনডেক্স মুছো");
+  clear.type = "button";
+  clear.addEventListener("click", function(){
+    clearSearchIndex();
+    toast("ইনডেক্স মুছে গেছে। ফাইল লোড হলে আবার তৈরি হবে।");
+    renderSub("searchopt");
+  });
+  actions.appendChild(rebuild);
+  actions.appendChild(clear);
+  box.appendChild(actions);
+}
+
+function renderDownloadsPage(box){
+  var list = readDownloads();
+  if(!list.length){
+    box.appendChild(el("div", "sub-note",
+      "এখনো এই ব্রাউজার থেকে কোনো ফাইল ডাউনলোড করা হয়নি। " +
+      "ডাউনলোড করলেই এখানে নাম, আকার আর তারিখসহ তালিকা থাকবে।"));
+    return;
+  }
+  var total = list.reduce(function(a, d){ return a + (d.size || 0); }, 0);
+  box.appendChild(el("div", "sub-note",
+    "মোট " + bn(list.length) + "টা ডাউনলোড • " + fmtSize(total) +
+    "। এই ইতিহাস শুধু এই ব্রাউজারেই থাকে; আসল ফাইল থাকে ফোনের Downloads ফোল্ডারে।"));
+  var card = el("div", "set-card");
+  list.forEach(function(d){
+    var row = el("div", "dl-row");
+    row.appendChild(el("span", "dic",
+      d.type === "photo" ? "🖼️" : d.type === "video" ? "🎬" : "📄"));
+    var main = el("span", "dmain");
+    main.appendChild(el("span", "dname", d.name));
+    main.appendChild(el("span", "dmeta",
+      (d.size ? fmtSize(d.size) + " • " : "") +
+      new Date(d.at).toLocaleString("bn-BD",
+        { day:"numeric", month:"long", hour:"numeric", minute:"2-digit" })));
+    row.appendChild(main);
+    card.appendChild(row);
+  });
+  box.appendChild(card);
+  var actions = el("div", "sub-actions");
+  var clear = el("button", "btn danger", "ইতিহাস মুছো");
+  clear.type = "button";
+  clear.addEventListener("click", function(){
+    confirmDialog("ডাউনলোডের ইতিহাস মুছবে?",
+      "শুধু এই তালিকাটা মুছবে। ডাউনলোড করা ফাইল ফোনেই থাকবে, টেলিগ্রামের ফাইলও থাকবে।",
+      "হ্যাঁ, ইতিহাস মুছো",
+      function(){
+        lsDel(LS.downloads);
+        toast("ইতিহাস মুছে গেছে।");
+        renderSub("downloads");
+      }, true);
+  });
+  actions.appendChild(clear);
+  box.appendChild(actions);
+}
+
+var dupPicked = {};
+function renderDuplicatesPage(box){
+  if(!client){
+    box.appendChild(el("div", "sub-note", "আগে টেলিগ্রামে লগইন করো।"));
+    return;
+  }
+  box.appendChild(el("div", "sub-note",
+    "একই নাম ও আকারের ফাইল, আর একই আকার ও তারিখের সম্ভাব্য কপি খোঁজা হয়। " +
+    "প্রতিটা দলে সবচেয়ে পুরনোটা রাখা হবে, বাড়তিগুলো আগে থেকে বাছাই করা থাকে — " +
+    "মুছতে চাইলে নিচে নিশ্চিত করতে হবে।" +
+    (exhausted ? "" : " এখন লোড হওয়া " + bn(items.length) +
+      "টা ফাইলের মধ্যে খুঁজছি; সব ফাইলের জন্য স্ক্যান বাটন চাপো।")));
+  var actions = el("div", "sub-actions");
+  var scan = el("button", "btn primary",
+    exhausted ? "আবার স্ক্যান করো" : "সব ফাইল লোড করে স্ক্যান করো");
+  scan.type = "button";
+  scan.addEventListener("click", async function(){
+    scan.disabled = true;
+    try{
+      var all = await ensureAllLoaded(function(n){
+        scan.textContent = "লোড হচ্ছে… " + bn(n) + "টা";
+      });
+      saveSearchIndex();
+      toast(all ? "সব ফাইল লোড হয়েছে: " + bn(items.length) + "টা।"
+                : "অনেক ফাইল, সব লোড হয়নি। এখন " + bn(items.length) + "টা দেখছি।");
+    }catch(e){ toast(friendlyError(e)); }
+    dupPicked = {};
+    renderSub("duplicates");
+    renderList();
+  });
+  actions.appendChild(scan);
+  box.appendChild(actions);
+
+  var groups = duplicateGroups(items);
+  if(!groups.length){
+    box.appendChild(el("div", "sub-note",
+      items.length ? "🎉 কোনো ডুপ্লিকেট পাওয়া যায়নি।"
+                   : "এখনো কোনো ফাইল লোড হয়নি।"));
+    return;
+  }
+  /* প্রথমবার: বাড়তি কপিগুলো বাছাই করা অবস্থায় থাকে */
+  var firstTime = !Object.keys(dupPicked).length;
+  groups.forEach(function(g){
+    g.items.forEach(function(it, i){
+      if(firstTime && i > 0) dupPicked[it.id] = true;
+    });
+  });
+  var reclaim = 0, pickedCount = 0;
+  groups.forEach(function(g){
+    g.items.forEach(function(it){
+      if(dupPicked[it.id]){ reclaim += it.size || 0; pickedCount++; }
+    });
+  });
+  box.appendChild(el("div", "sub-note",
+    bn(groups.length) + "টা দলে ডুপ্লিকেট আছে। বাছাই করা " + bn(pickedCount) +
+    "টা মুছলে প্রায় " + fmtSize(reclaim) + " জায়গা খালি হবে।"));
+
+  groups.forEach(function(g){
+    var card = el("div", "set-card dup-group");
+    var head = el("div", "dup-head", g.items[0].name);
+    head.appendChild(el("span", "dsub",
+      (g.kind === "same" ? "একই নাম ও আকার" : "সম্ভাব্য ডুপ্লিকেট — একই আকার ও তারিখ") +
+      " • " + bn(g.items.length) + "টা কপি • প্রতিটা " + fmtSize(g.items[0].size)));
+    card.appendChild(head);
+    g.items.forEach(function(it, i){
+      var row = el("button", "dup-row" + (dupPicked[it.id] ? " picked" : ""));
+      row.type = "button";
+      row.setAttribute("aria-pressed", dupPicked[it.id] ? "true" : "false");
+      row.appendChild(el("span", "dup-check", dupPicked[it.id] ? "✓" : ""));
+      var main = el("span", "dmain");
+      main.appendChild(el("span", "dname", it.name));
+      main.appendChild(el("span", "dmeta",
+        fmtDate(it.date) + " • " +
+        (it.folder ? "📁 " + folderPretty(it.folder) : "আমার ড্রাইভ") +
+        (it.fav ? " • ★ প্রিয়" : "")));
+      row.appendChild(main);
+      if(i === 0) row.appendChild(el("span", "keep-badge", "রাখা হবে"));
+      row.addEventListener("click", function(){
+        if(dupPicked[it.id]) delete dupPicked[it.id];
+        else dupPicked[it.id] = true;
+        renderSub("duplicates");
+      });
+      card.appendChild(row);
+    });
+    box.appendChild(card);
+  });
+
+  var delActions = el("div", "sub-actions");
+  var del = el("button", "btn danger",
+    pickedCount ? "বাছাই করা " + bn(pickedCount) + "টা মুছো (" + fmtSize(reclaim) + ")"
+                : "মোছার জন্য কিছু বাছাই করা নেই");
+  del.type = "button";
+  del.disabled = !pickedCount;
+  del.addEventListener("click", function(){
+    var list = items.filter(function(it){ return dupPicked[it.id]; });
+    if(!list.length) return;
+    deleteItemsDialog(list, function(){
+      dupPicked = {};
+      renderSub("duplicates");
+      renderList();
+    });
+  });
+  delActions.appendChild(del);
+  box.appendChild(delActions);
+}
+
+function renderAboutPage(box){
+  var card = el("div", "set-card");
+  var faq = el("div", "faq");
+  function qa(q, a){
+    faq.appendChild(el("h2", null, q));
+    var p = el("p");
+    p.innerHTML = a;
+    faq.appendChild(p);
+  }
+  qa("ফাইলগুলো কোথায় থাকে?",
+    "তোমার নিজের টেলিগ্রামের <b>Saved Messages</b>-এ। এই অ্যাপ নিজে কোনো সার্ভারে ফাইল রাখে না — " +
+    "এটা শুধু ওই জায়গাটার সাজানো দরজা। টেলিগ্রাম অ্যাপে Saved Messages খুললেও একই ফাইল দেখবে।");
+  qa("লগইন কোড আর পাসওয়ার্ড কোথায় যায়?",
+    "ব্রাউজার থেকে <b>সরাসরি টেলিগ্রামে</b>। মাঝখানে কোনো সার্ভারে জমা হয় না। " +
+    "তবু কোডটা <b>কখনো কাউকে পাঠিও না</b> — অ্যাপের মালিককেও না। কেউ কোড চাইলে বুঝবে সে ঠকাতে চাইছে।");
+  qa("কত বড় ফাইল রাখা যায়?",
+    "একটা ফাইল সর্বোচ্চ <b>২ GB</b>। এর বড় হলে টেলিগ্রাম নেবে না।");
+  qa("জায়গা কি সত্যিই আনলিমিটেড?",
+    "নিশ্চিত করে বলা যায় না। আজ টেলিগ্রাম ফ্রি জায়গা দিচ্ছে, কাল নিয়ম বদলাতেও পারে। " +
+    "খুব জরুরি ফাইলের <b>আরেকটা কপি অন্য জায়গায়</b> (Google Drive, পেনড্রাইভ) রেখো।");
+  qa("ফাইল মুছলে ফেরত পাওয়া যাবে?",
+    "না। এখানে ট্র্যাশ নেই — মুছলে Saved Messages থেকেও মুছে যায়। মোছার আগে নিশ্চিত হয়ে নাও।");
+  qa("ফাইল কাউকে পাঠানো যায়?",
+    "শেয়ার লিংক দেওয়া যায় না, কারণ Saved Messages তোমার একার ব্যক্তিগত জায়গা। " +
+    "কাউকে পাঠাতে হলে ডাউনলোড করে পাঠাতে হবে, বা টেলিগ্রাম অ্যাপ থেকে ফরওয়ার্ড করতে হবে।");
+  qa("অ্যাকাউন্ট হারালে কী হবে?",
+    "ফাইলও হারাবে। নম্বরটা চালু রেখো আর টেলিগ্রামে <b>দুই ধাপের পাসওয়ার্ড (2FA)</b> চালু করে রাখো। " +
+    "অন্যের ফোন/কম্পিউটারে ব্যবহার করলে শেষে অবশ্যই <b>লগআউট</b> করে যেয়ো।");
+  qa("গোপনীয়তা",
+    "ফোল্ডার, প্রিয় আর নামের লেবেল ফাইলের ক্যাপশনেই থাকে। সেটিংস, ডাউনলোডের ইতিহাস আর " +
+    "সার্চ ইনডেক্স শুধু <b>এই ব্রাউজারেই</b> থাকে — কোথাও পাঠানো হয় না।");
+  card.appendChild(faq);
+  box.appendChild(card);
+  var actions = el("div", "sub-actions");
+  var guide = el("button", "btn primary", "📖 সহজ গাইড পড়ো");
+  guide.type = "button";
+  guide.addEventListener("click", function(){ setNav("guide"); });
+  actions.appendChild(guide);
+  box.appendChild(actions);
+}
+
+function renderDesktopPage(box){
+  var card = el("div", "set-card");
+  var faq = el("div", "faq");
+  faq.appendChild(el("h2", null, "কম্পিউটারেও একই অ্যাপ"));
+  var p = el("p");
+  p.innerHTML = "কম্পিউটারের ব্রাউজারে এই অ্যাপের লিংকটা খুলে নিজের নম্বর আর কোডে লগইন করলেই " +
+    "একই ফাইল, একই ফোল্ডার দেখতে পাবে — কারণ ফাইল থাকে তোমার টেলিগ্রামের Saved Messages-এ, " +
+    "ফোনে নয়। কম্পিউটারে পুরো ফোল্ডার একবারে আপলোডও করা যায়।";
+  faq.appendChild(p);
+  card.appendChild(faq);
+  /* প্রকাশিত ওয়েব সংস্করণের ঠিকানা — কম্পিউটারে এটাই খুলতে হবে */
+  var link = "https://mehedis-telegram-cloud.vercel.app";
+  card.appendChild(el("div", "link-box", link));
+  box.appendChild(card);
+  var actions = el("div", "sub-actions");
+  var copy = el("button", "btn primary", "লিংকটা কপি করো");
+  copy.type = "button";
+  copy.addEventListener("click", function(){
+    function done(){ toast("লিংক কপি হয়েছে ✓ কম্পিউটারের ব্রাউজারে বসাও।"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, function(){
+        toast("কপি হয়নি — লিংকটা চেপে ধরে নিজে কপি করো।");
+      });
+    }else{
+      toast("কপি হয়নি — লিংকটা চেপে ধরে নিজে কপি করো।");
+    }
+  });
+  actions.appendChild(copy);
+  box.appendChild(actions);
+}
+
+var SUB_TITLES = {
+  sync:"সিঙ্ক্রোনাইজেশন সেটিংস", searchopt:"সার্চ অপটিমাইজেশন",
+  downloads:"ডাউনলোড ম্যানেজার", duplicates:"ডুপ্লিকেট",
+  about:"অ্যাপ সম্পর্কে", desktop:"ডেস্কটপ"
+};
+function renderSub(view){
+  $("subTitle").textContent = SUB_TITLES[view] || "মেনু";
+  var box = $("subContent");
+  box.innerHTML = "";
+  if(view === "sync") renderSyncPage(box);
+  else if(view === "searchopt") renderSearchOptPage(box);
+  else if(view === "downloads") renderDownloadsPage(box);
+  else if(view === "duplicates") renderDuplicatesPage(box);
+  else if(view === "about") renderAboutPage(box);
+  else if(view === "desktop") renderDesktopPage(box);
+}
+
+
 /* ---------- start ---------- */
+applyTheme(lsGet(LS.theme) === "light" ? "light" : "dark");
 loadFolders();
 syncViewSeg();
 syncNav();
@@ -4063,6 +4805,17 @@ renderList();
   }
 })();
 
+/* সিঙ্ক: অ্যাপে ফিরে এলে পুরনো তালিকা নিজে নিজে নতুন হয় (সেটিংসে বন্ধ করা যায়) */
+function maybeAutoRefresh(){
+  if(!settings.autoRefresh || !client || loading || busy || selectMode) return;
+  if(searchMode || uploadsBusy()) return;
+  if(document.visibilityState && document.visibilityState !== "visible") return;
+  if(Date.now() - lastRefreshAt < 90000) return;
+  refreshList();
+}
+document.addEventListener("visibilitychange", maybeAutoRefresh);
+window.addEventListener("focus", maybeAutoRefresh);
+
 /* পরীক্ষার জন্য ছোট্ট হুক — লেবেলের হিসাব ঠিক আছে কিনা যাচাই করতে */
 window.TGCloud = {
   resolveCreds: resolveCreds,
@@ -4087,7 +4840,9 @@ window.TGCloud = {
   fmtSpeed: fmtSpeed,
   fmtEta: fmtEta,
   thumbCandidates: thumbCandidates,
-  sniffImageType: sniffImageType
+  sniffImageType: sniffImageType,
+  duplicateGroups: duplicateGroups,
+  settings: settings
 };
 })();
 </script>
