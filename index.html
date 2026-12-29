@@ -222,6 +222,12 @@ ol.mini li{margin-bottom:4px}
 .gal-cell .gfav{position:absolute;top:5px;right:7px;color:var(--gold);font-size:18px;
   text-shadow:0 1px 5px rgba(0,0,0,.8);pointer-events:none}
 .gal-cell .check{top:6px;left:6px;width:30px;height:30px;font-size:16px}
+.thumb.is-loading-thumb .icon,.gal-cell.is-loading-thumb .gicon{opacity:.45}
+.thumb.is-loading-thumb::after,.gal-cell.is-loading-thumb::after{content:"";position:absolute;
+  left:50%;bottom:12px;margin-left:-11px;width:22px;height:22px;border-radius:50%;
+  border:3px solid var(--line);border-top-color:var(--blue);animation:thumbSpin .8s linear infinite;z-index:1}
+@keyframes thumbSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.thumb.is-loading-thumb::after,.gal-cell.is-loading-thumb::after{animation:none}}
 .gal-cell.selected{outline:3px solid var(--blue);outline-offset:-3px}
 .gal-cell.selected .check{background:var(--blue)}
 
@@ -598,6 +604,7 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
       <h2>গ্যালারি, প্রিয় আর বাছাই</h2>
       <ul>
         <li><b>গ্যালারি</b> ভিউতে ছবি-ভিডিও মোবাইল গ্যালারির মতো সারি সারি দেখাবে, তারিখ অনুযায়ী ভাগ করা। ছবিতে চাপ দিলে বড় হয়ে খুলবে — <b>আঙুল দিয়ে ডানে-বাঁয়ে টানলে (সোয়াইপ)</b> আগের-পরের ছবি আসবে, দুবার চাপ দিলে বা দুই আঙুলে টানলে জুম হবে।</li>
+        <li>ছবির কার্ডে ফাঁকা আইকনের বদলে <b>আসল ছবিটাই</b> ছোট করে দেখাবে। প্রথমবার আসতে একটু সময় লাগতে পারে (ছবি আসার সময় ঘূর্ণি দেখাবে), তারপর মনে থাকবে বলে সঙ্গে সঙ্গে আসবে।</li>
         <li>ফাইলের গায়ের <b>☆</b> চাপলে প্রিয় হবে, উপরের <b>★ প্রিয়</b> বাটনে শুধু প্রিয়গুলো দেখা যাবে।</li>
         <li><b>বেছে নাও</b> চাপলে অনেকগুলো ফাইল একসঙ্গে বেছে ফোল্ডারে সরানো, প্রিয় করা বা মোছা যায়।</li>
         <li><b>নাম বদলাও</b> দিয়ে ফাইলের দেখানো নাম বদলানো যায়; আসল নামটা নিচে লেখা থাকবে, ডাউনলোড হবে নতুন নামেই।</li>
@@ -828,7 +835,13 @@ if(["grid","list","gallery"].indexOf(viewMode) < 0) viewMode = "grid";
 var sortMode = lsGet(LS.sort) || "new";
 if(["new","old","name","big","small"].indexOf(sortMode) < 0) sortMode = "new";
 var selectMode = false, selected = {};
-var loading = false, busy = false, thumbQueue = [], thumbRunning = 0;
+var loading = false, busy = false;
+/* থাম্বনেইলের ক্যাশ: message id -> object URL। তালিকা আবার লোড হলেও
+   ছবি মনে থাকে, তাই ফিরে এলেই সঙ্গে সঙ্গে আসল ছবি দেখা যায়। */
+var thumbCache = new Map(), fullCache = new Map(), thumbFailed = new Map();
+var thumbQueue = [], thumbRunning = 0, thumbPending = new Map();
+var thumbObserver = null, thumbSeq = 0;
+var THUMB_FULL_MAX = 15 * 1024 * 1024; /* সার্ভারে ছোট ছবি না থাকলে এই আকার পর্যন্ত আসল ছবিটাই নামিয়ে দেখাই */
 var toastTimer = null;
 
 function setStatus(text, cls){
@@ -1244,10 +1257,11 @@ $("logoutBtn").addEventListener("click", function(){
     async function(){
       try{ if(client) await client.invoke(new window.TG.Api.auth.LogOut()); }catch(e){}
       try{ if(client) await client.disconnect(); }catch(e){}
-      items.forEach(function(it){
-        if(it.thumbUrl) URL.revokeObjectURL(it.thumbUrl);
-        if(it.fullUrl) URL.revokeObjectURL(it.fullUrl);
-      });
+      thumbCache.forEach(function(url){ URL.revokeObjectURL(url); });
+      fullCache.forEach(function(url){ URL.revokeObjectURL(url); });
+      thumbCache.clear(); fullCache.clear(); thumbFailed.clear();
+      thumbQueue = []; thumbPending.clear();
+      if(thumbObserver) thumbObserver.disconnect();
       client = null; items = []; folders = []; offsetId = 0; exhausted = false;
       searchMode = false; viewFolder = ""; navView = "drive"; selectMode = false; selected = {};
       document.body.classList.remove("logged-in");
@@ -1277,13 +1291,18 @@ function itemFromMessage(msg){
   var meta = parseCaption(msg.message || "");
   var base = { msg:msg, id:msg.id, date:msg.date, folder:meta.folder, fav:meta.fav,
                displayName:meta.displayName, captionClean:meta.clean,
-               thumbUrl:null, fullUrl:null, audio:false, duration:0, hasThumb:false };
+               thumbUrl:thumbCache.get(msg.id) || null,
+               fullUrl:fullCache.get(msg.id) || null,
+               audio:false, duration:0, hasThumb:false, thumbSizes:[], isDocument:false };
   if(cn === "MessageMediaPhoto" && media.photo){
     var sizes = media.photo.sizes || [], best = 0;
     sizes.forEach(function(s){ if(s.size && Number(s.size) > best) best = Number(s.size); });
     base.type = "photo"; base.mime = "image/jpeg"; base.size = best;
     base.originalName = meta.clean || ("ছবি — " + fmtDate(msg.date) + ".jpg");
-    base.hasThumb = true;
+    /* GramJS photo-র sizes আর videoSizes একসঙ্গে সাজিয়ে thumb সূচক ধরে,
+       তাই দুটোই রাখি যাতে সূচকটা ঠিক মেলে। */
+    base.thumbSizes = (media.photo.sizes || []).concat(media.photo.videoSizes || []);
+    base.hasThumb = thumbCandidates(base.thumbSizes).length > 0;
   }else if(cn === "MessageMediaDocument" && media.document){
     var doc = media.document, mime = doc.mimeType || "", name = "", isVideo = false, isAudio = false;
     (doc.attributes || []).forEach(function(a){
@@ -1296,7 +1315,11 @@ function itemFromMessage(msg){
     else if(mime.indexOf("video/") === 0 || isVideo) base.type = "video";
     base.mime = mime; base.size = Number(doc.size) || 0; base.audio = isAudio;
     base.originalName = name || meta.clean || ("ফাইল — " + fmtDate(msg.date));
-    base.hasThumb = !!(doc.thumbs && doc.thumbs.length);
+    base.isDocument = true;
+    /* ডকুমেন্ট হিসেবে ওঠা ছবিতে টেলিগ্রাম অনেক সময় কোনো thumb বানায় না —
+       তখন thumbSizes খালি থাকে আর আমরা আসল ছবিটাই নামিয়ে দেখাই। */
+    base.thumbSizes = doc.thumbs || [];
+    base.hasThumb = thumbCandidates(base.thumbSizes).length > 0;
   }else{
     return null;
   }
@@ -1329,6 +1352,7 @@ async function refreshList(){
   $("refreshBtn").disabled = true;
   showErr($("listErr"), "");
   items = []; offsetId = 0; exhausted = false; selected = {};
+  thumbFailed.clear(); /* আবার লোড চাপলে ব্যর্থ থাম্বনেইলও আরেকবার চেষ্টা হবে */
   renderList("লোড হচ্ছে…");
   try{
     var batches = 0;
@@ -1505,6 +1529,11 @@ function deleteItemsDialog(list, after){
       var gone = {};
       ids.forEach(function(id){ gone[id] = true; });
       items = items.filter(function(it){ return !gone[it.id]; });
+      ids.forEach(function(id){
+        if(thumbCache.has(id)){ URL.revokeObjectURL(thumbCache.get(id)); thumbCache.delete(id); }
+        if(fullCache.has(id)){ URL.revokeObjectURL(fullCache.get(id)); fullCache.delete(id); }
+        thumbFailed.delete(id); thumbPending.delete(id);
+      });
       toast(bn(ids.length) + "টা ফাইল মুছে গেছে।");
       if(after) after(); else renderList();
     }, true);
@@ -1980,6 +2009,7 @@ function renderList(loadingText){
   $("loadMoreBtn").hidden = exhausted || !!loadingText || !client || navView === "folders";
 
   var grid = $("fileGrid"), gal = $("galleryArea");
+  if(thumbObserver) thumbObserver.disconnect(); /* পুরনো কার্ডগুলো আর দেখার দরকার নেই */
   grid.innerHTML = ""; gal.innerHTML = "";
   if(navView === "folders" && !searchMode){
     grid.hidden = true; gal.hidden = true;
@@ -2000,14 +2030,43 @@ function renderList(loadingText){
   }
 }
 
+function shouldLoadThumb(it){
+  if(thumbCache.has(it.id)) return false;
+  var failedAt = thumbFailed.get(it.id);
+  if(failedAt && Date.now() - failedAt < 60000) return false;
+  if(it.type === "photo")
+    return thumbCandidates(it.thumbSizes).length > 0 ||
+           (it.size > 0 && it.size <= THUMB_FULL_MAX);
+  if(it.type === "video") return thumbCandidates(it.thumbSizes).length > 0;
+  return false;
+}
 function thumbContent(it, thumbEl, gallery){
   thumbEl.innerHTML = "";
-  if(it.thumbUrl){
-    var img = el("img"); img.src = it.thumbUrl; img.alt = it.name; img.loading = "lazy";
+  thumbEl.setAttribute("data-thumb-id", it.id);
+  thumbEl.setAttribute("data-thumb-gallery", gallery ? "1" : "0");
+  var url = thumbCache.get(it.id) || it.thumbUrl ||
+            (it.type === "photo" ? it.fullUrl : null);
+  if(url){
+    it.thumbUrl = url;
+    thumbEl.classList.remove("is-loading-thumb");
+    var img = el("img"); img.src = url; img.alt = it.name; img.loading = "lazy";
+    img.onerror = function(){
+      /* ব্রাউজার এই ছবিটা দেখাতে পারলো না (যেমন HEIC) — ভাঙা ছবির বদলে আইকন */
+      if(thumbCache.get(it.id) === url) thumbCache.delete(it.id);
+      if(it.thumbUrl === url) it.thumbUrl = null;
+      thumbFailed.set(it.id, Date.now());
+      preserveThumbOverlays(thumbEl, function(){ thumbContent(it, thumbEl, gallery); });
+    };
     thumbEl.appendChild(img);
   }else{
     thumbEl.appendChild(el("span", gallery ? "gicon" : "icon", typeIcon(it)));
-    if(it.type === "photo" || (it.type === "video" && it.hasThumb)) queueThumb(it, thumbEl, gallery);
+    if(shouldLoadThumb(it)){
+      /* আইকনটা শুধু ছবি আসার আগের মুহূর্তের জন্য, ঘূর্ণি দেখে বোঝা যাবে আসছে */
+      thumbEl.classList.add("is-loading-thumb");
+      queueThumb(it, thumbEl, gallery);
+    }else{
+      thumbEl.classList.remove("is-loading-thumb");
+    }
   }
   if(it.type === "video"){
     thumbEl.appendChild(el("span", gallery ? "gplay" : "play", "▶"));
@@ -2104,37 +2163,263 @@ function renderGallery(container, visible){
   });
 }
 
-/* thumbnails, gently — ছোট ছবি আগে আসে, মনে রাখা হয় বলে ফিরে এলে সঙ্গে সঙ্গে দেখা যায় */
-function queueThumb(it, thumbEl, gallery){
-  thumbQueue.push({ it: it, el: thumbEl, gallery: !!gallery });
+/* ---------- thumbnails: আসল ছবিই কার্ডে ----------
+   টেলিগ্রামে ছোট ছবি (thumb) থাকলে সেটাই নামাই। ডকুমেন্ট হিসেবে ওঠা
+   ছবিতে অনেক সময় thumb থাকে না — তখন আসল ছবিটাই নামিয়ে ছোট করে
+   দেখাই (খুব বড় হলে নয়)। ফলাফল message id দিয়ে মনে রাখা হয়, তাই
+   তালিকা আবার লোড হলেও ছবি সঙ্গে সঙ্গে আসে। পর্দায় যেগুলো দেখা
+   যাচ্ছে সেগুলো আগে, একসঙ্গে সর্বোচ্চ ৩টা। */
+function thumbSizeBytes(sz){
+  if(!sz) return 0;
+  if(sz.size != null) return Number(sz.size) || 0;
+  if(sz.sizes && sz.sizes.length)
+    return Math.max.apply(null, sz.sizes.map(function(n){ return Number(n) || 0; }));
+  if(sz.bytes) return sz.bytes.length || 0;
+  return 0;
+}
+/* GramJS thumb সূচক ধরে আকার অনুযায়ী সাজানো তালিকায় (PhotoPathSize বাদে)।
+   আমরাও ঠিক সেই সাজানো তালিকার সূচকই ফেরত দিই, নাহলে ভুল/খালি ছবি আসে
+   বা পুরো ফাইল নেমে যায়। */
+function sortedThumbSizes(sizes){
+  return (sizes || []).filter(function(sz){
+    return sz && sz.className !== "PhotoPathSize";
+  }).slice().sort(function(a, b){ return thumbSizeBytes(a) - thumbSizeBytes(b); });
+}
+function thumbCandidates(sizes){
+  var list = sortedThumbSizes(sizes), usable = [];
+  list.forEach(function(sz, i){
+    if(sz.className === "PhotoSizeEmpty" || sz.className === "VideoSize") return;
+    var w = Number(sz.w) || (sz.className === "PhotoStrippedSize" ? 40 : 0);
+    if(!w && !thumbSizeBytes(sz)) return;
+    usable.push({ i:i, w:w, bytes:thumbSizeBytes(sz),
+                  stripped:sz.className === "PhotoStrippedSize" });
+  });
+  if(!usable.length) return [];
+  /* কার্ডের জন্য ~৩২০px চওড়া যথেষ্ট: তার চেয়ে বড় সবচেয়ে ছোটটা আগে,
+     না থাকলে সবচেয়ে বড়টা; ঝাপসা stripped সবার শেষে। */
+  usable.sort(function(a, b){
+    function rank(u){ return u.stripped ? 3 : (u.w >= 320 ? 0 : (u.w > 0 ? 1 : 2)); }
+    var ra = rank(a), rb = rank(b);
+    if(ra !== rb) return ra - rb;
+    if(ra === 0) return a.w - b.w;
+    if(ra === 1) return b.w - a.w;
+    return b.bytes - a.bytes;
+  });
+  return usable.map(function(u){ return u.i; });
+}
+function sniffImageType(u8){
+  if(u8.length >= 2 && u8[0] === 0xFF && u8[1] === 0xD8) return "image/jpeg";
+  if(u8.length >= 2 && u8[0] === 0x89 && u8[1] === 0x50) return "image/png";
+  if(u8.length >= 2 && u8[0] === 0x47 && u8[1] === 0x49) return "image/gif";
+  if(u8.length > 9 && u8[0] === 0x52 && u8[1] === 0x49 &&
+     u8[8] === 0x57 && u8[9] === 0x45) return "image/webp";
+  return "";
+}
+/* বড় ছবিকে কার্ডের মাপে ছোট করা — মেমোরি বাঁচে, দেখতেও পরিষ্কার থাকে */
+async function downscaleImageBlob(blob, maxDim, quality, force){
+  try{
+    var bmp = null, objUrl = null;
+    if(window.createImageBitmap){
+      try{ bmp = await createImageBitmap(blob, { imageOrientation:"from-image" }); }
+      catch(e){ bmp = await createImageBitmap(blob); }
+    }else{
+      objUrl = URL.createObjectURL(blob);
+      bmp = await new Promise(function(resolve, reject){
+        var im = new Image();
+        im.onload = function(){ resolve(im); };
+        im.onerror = reject;
+        im.src = objUrl;
+      });
+    }
+    var w = bmp.width, h = bmp.height;
+    if(!w || !h) throw new Error("no size");
+    var scale = Math.min(1, maxDim / Math.max(w, h));
+    if(scale >= 1 && !force && blob.size < 250 * 1024){
+      if(bmp.close) bmp.close();
+      if(objUrl) URL.revokeObjectURL(objUrl);
+      return null; /* এমনিতেই ছোট, আসলটাই চলবে */
+    }
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    if(bmp.close) bmp.close();
+    if(objUrl) URL.revokeObjectURL(objUrl);
+    var out = await new Promise(function(resolve){
+      canvas.toBlob(resolve, "image/jpeg", quality || 0.82);
+    });
+    if(!out) return null;
+    if(!force && out.size >= blob.size) return null;
+    return out;
+  }catch(e){ return null; }
+}
+async function fetchThumbUrl(it){
+  var candidates = thumbCandidates(it.thumbSizes);
+  for(var k = 0; k < candidates.length; k++){
+    try{
+      var buf = await client.downloadMedia(it.msg, { thumb: candidates[k] });
+      if(buf && buf.length){
+        var u8 = new Uint8Array(buf);
+        var type = sniffImageType(u8);
+        if(type) return URL.createObjectURL(new Blob([u8], { type:type }));
+      }
+    }catch(e){ /* পরের মাপটা চেষ্টা করি */ }
+  }
+  /* সার্ভারে ছোট ছবি নেই (ডকুমেন্ট ছবিতে এমন হয়) বা নামানো গেল না:
+     আসল ছবিটাই নামিয়ে ছোট করে দেখাই, যাতে আইকন আটকে না থাকে। */
+  if(it.type === "photo" && it.size > 0 && it.size <= THUMB_FULL_MAX){
+    var full = await client.downloadMedia(it.msg, {});
+    if(full && full.length){
+      var fu8 = new Uint8Array(full);
+      var ftype = sniffImageType(fu8) || it.mime || "image/jpeg";
+      var blob = new Blob([fu8], { type:ftype });
+      var fullUrl = URL.createObjectURL(blob);
+      it.fullUrl = fullUrl;
+      fullCache.set(it.id, fullUrl); /* বড় করে খুললে আবার নামাতে হবে না */
+      var small = await downscaleImageBlob(blob, 720, 0.82, false);
+      return small ? URL.createObjectURL(small) : fullUrl;
+    }
+  }
+  return null;
+}
+function cacheThumb(it, url){
+  it.thumbUrl = url;
+  var old = thumbCache.get(it.id);
+  if(old && old !== url && old !== it.fullUrl) URL.revokeObjectURL(old);
+  thumbCache.delete(it.id);
+  thumbCache.set(it.id, url);
+  while(thumbCache.size > 240){ /* পুরনোগুলো ছেড়ে দিই, মেমোরি যাতে না ফোলে */
+    var firstId = thumbCache.keys().next().value;
+    if(firstId === it.id) break;
+    var firstUrl = thumbCache.get(firstId);
+    thumbCache.delete(firstId);
+    if(fullCache.get(firstId) !== firstUrl) URL.revokeObjectURL(firstUrl);
+    items.forEach(function(x){ if(x.id === firstId && x.thumbUrl === firstUrl) x.thumbUrl = null; });
+  }
+}
+function preserveThumbOverlays(elm, fn){
+  var keep = [];
+  Array.prototype.forEach.call(elm.children, function(ch){
+    if(ch.className === "check" || ch.className === "gfav" ||
+       ch.className.indexOf("star-btn") === 0) keep.push(ch);
+  });
+  fn();
+  keep.forEach(function(ch){ elm.appendChild(ch); });
+}
+function paintThumbEls(it){
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-thumb-id="' + it.id + '"]'),
+    function(elm){
+      var gallery = elm.getAttribute("data-thumb-gallery") === "1";
+      preserveThumbOverlays(elm, function(){ thumbContent(it, elm, gallery); });
+    });
+}
+function clearThumbLoading(it){
+  Array.prototype.forEach.call(
+    document.querySelectorAll('[data-thumb-id="' + it.id + '"]'),
+    function(elm){ elm.classList.remove("is-loading-thumb"); });
+}
+function ensureThumbObserver(){
+  if(thumbObserver || !window.IntersectionObserver) return;
+  thumbObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      thumbObserver.unobserve(entry.target);
+      var job = thumbPending.get(Number(entry.target.getAttribute("data-thumb-id")));
+      if(job) enqueueThumb(job, 0); /* পর্দায় দেখা যাচ্ছে — সবার আগে */
+    });
+  }, { rootMargin:"700px 0px" });
+}
+function sortThumbQueue(){
+  thumbQueue.sort(function(a, b){
+    return a.priority - b.priority || a.seq - b.seq;
+  });
+}
+function enqueueThumb(job, priority){
+  if(job.running || thumbCache.has(job.it.id)) return;
+  if(job.queued){
+    if(priority < job.priority){ job.priority = priority; sortThumbQueue(); }
+    return;
+  }
+  job.queued = true;
+  job.priority = priority;
+  thumbQueue.push(job);
+  sortThumbQueue();
   pumpThumbs();
+}
+function queueThumb(it, thumbEl, gallery){
+  if(!client || thumbCache.has(it.id)) return;
+  var job = thumbPending.get(it.id);
+  if(!job){
+    job = { it:it, els:[], priority:2, seq:thumbSeq++,
+            queued:false, running:false, safetyTimer:null };
+    thumbPending.set(it.id, job);
+  }
+  job.it = it; /* সবচেয়ে নতুন message-টাই ব্যবহার করি */
+  job.els = job.els.filter(function(e){ return document.body.contains(e); });
+  if(job.els.indexOf(thumbEl) < 0) job.els.push(thumbEl);
+  ensureThumbObserver();
+  if(thumbObserver) thumbObserver.observe(thumbEl);
+  else enqueueThumb(job, 1);
+  if(!job.safetyTimer){
+    /* IntersectionObserver কোনো কারণে না ডাকলে কার্ড যাতে আইকনেই আটকে না থাকে */
+    job.safetyTimer = setTimeout(function(){
+      job.safetyTimer = null;
+      var near = job.els.some(function(e){
+        if(!document.body.contains(e)) return false;
+        var r = e.getBoundingClientRect();
+        return r.bottom > -800 && r.top < window.innerHeight + 800;
+      });
+      if(near) enqueueThumb(job, 1);
+    }, 2500);
+  }
 }
 function pumpThumbs(){
   if(typeof uploadsBusy === "function" && uploadsBusy()) return; /* আপলোড চললে থাম্বনেইল অপেক্ষা করবে */
   while(thumbRunning < 3 && thumbQueue.length){
     var job = thumbQueue.shift();
-    if(job.it.thumbUrl || !document.body.contains(job.el)) continue;
+    job.queued = false;
+    if(thumbCache.has(job.it.id)){ thumbPending.delete(job.it.id); continue; }
+    job.running = true;
     thumbRunning++;
     (async function(job){
       try{
-        var buf = await client.downloadMedia(job.it.msg, { thumb: 1 });
-        if(!buf || !buf.length) buf = await client.downloadMedia(job.it.msg, { thumb: 0 });
-        if(buf && buf.length){
-          job.it.thumbUrl = URL.createObjectURL(new Blob([new Uint8Array(buf)], { type: "image/jpeg" }));
-          if(document.body.contains(job.el)){
-            var keep = [];
-            Array.prototype.forEach.call(job.el.children, function(ch){
-              if(ch.className === "check" || ch.className === "star-btn" ||
-                 ch.className.indexOf("star-btn") === 0 || ch.className === "gfav") keep.push(ch);
-            });
-            thumbContent(job.it, job.el, job.gallery);
-            keep.forEach(function(ch){ job.el.appendChild(ch); });
-          }
+        var url = await fetchThumbUrl(job.it);
+        if(url){
+          cacheThumb(job.it, url);
+          paintThumbEls(job.it);
+        }else{
+          thumbFailed.set(job.it.id, Date.now());
+          clearThumbLoading(job.it);
         }
-      }catch(e){ /* icon stays */ }
-      thumbRunning--; pumpThumbs();
+      }catch(e){
+        thumbFailed.set(job.it.id, Date.now());
+        clearThumbLoading(job.it);
+      }finally{
+        if(job.safetyTimer){ clearTimeout(job.safetyTimer); job.safetyTimer = null; }
+        job.running = false;
+        thumbRunning--;
+        thumbPending.delete(job.it.id);
+        pumpThumbs();
+      }
     })(job);
   }
+}
+/* আপলোডের সময় ছবির ছোট thumb বানিয়ে সঙ্গে পাঠাই, যাতে পরের বার
+   কার্ডে আসল ছবিটা সঙ্গে সঙ্গে আসে, পুরো ফাইল নামাতে না হয়। */
+async function makeImageThumbFile(file){
+  try{
+    if(!file) return null;
+    var isImg = /^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type || "") ||
+                /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name || "");
+    if(!isImg || file.size > 40 * 1024 * 1024) return null;
+    var blob = await downscaleImageBlob(file, 320, 0.8, true);
+    if(!blob) return null;
+    return new File([blob], "thumb.jpg", { type:"image/jpeg" });
+  }catch(e){ return null; }
 }
 
 /* ---------- file ⋮ menu / details / copy ---------- */
@@ -2150,7 +2435,13 @@ function copyNameFor(name){
 }
 function detailsDialog(it){
   openDialog(function(content, actions){
-    content.appendChild(el("span", "bigicon", typeIcon(it)));
+    var detailThumb = thumbCache.get(it.id) || it.thumbUrl;
+    if(detailThumb && (it.type === "photo" || it.type === "video")){
+      var dimg = el("img", "preview"); dimg.src = detailThumb; dimg.alt = it.name;
+      content.appendChild(dimg);
+    }else{
+      content.appendChild(el("span", "bigicon", typeIcon(it)));
+    }
     content.appendChild(el("h2", null, it.name));
     var rows = el("div", "detail-rows");
     function row(k, v){
@@ -2229,13 +2520,27 @@ function makeCopyDialog(it){
             toast("কপিটা ওঠাচ্ছি… " + bn(Math.round(done / total * 100)) + "%", true);
           }
         });
-        await client.sendFile("me", {
+        var copyThumb = null, copyThumbUrl = null;
+        if(it.type === "photo" && (thumbCache.get(it.id) || it.thumbUrl)){
+          try{
+            var tb = await (await fetch(thumbCache.get(it.id) || it.thumbUrl)).blob();
+            var tblob = await downscaleImageBlob(tb, 320, 0.8, true);
+            if(tblob){
+              copyThumb = new File([tblob], "thumb.jpg", { type:"image/jpeg" });
+              copyThumbUrl = URL.createObjectURL(tblob);
+            }
+          }catch(e){ copyThumb = null; }
+        }
+        var sentCopy = await client.sendFile("me", {
           file: handle,
           forceDocument: true,
           parseMode: false,
+          thumb: copyThumb || undefined,
           caption: buildCaption(copyName, it.folder, it.fav, "", copyName),
           attributes: [new window.TG.Api.DocumentAttributeFilename({ fileName: copyName })]
         });
+        if(sentCopy && sentCopy.id && copyThumbUrl) thumbCache.set(sentCopy.id, copyThumbUrl);
+        else if(copyThumbUrl) URL.revokeObjectURL(copyThumbUrl);
         saveSession();
         hideToast();
         toast("কপি হয়ে গেছে ✓ “" + copyName + "”");
@@ -2257,10 +2562,15 @@ async function downloadBuffer(it, onProgress){
 }
 async function getFullUrl(it, onProgress){
   if(it.fullUrl) return it.fullUrl;
+  if(fullCache.has(it.id)){ it.fullUrl = fullCache.get(it.id); return it.fullUrl; }
   var buf = await downloadBuffer(it, onProgress);
   var url = URL.createObjectURL(new Blob([new Uint8Array(buf)],
     { type: it.mime || "application/octet-stream" }));
-  if(it.size <= 80 * 1024 * 1024) it.fullUrl = url; /* মনে রাখি, আবার খুললে সঙ্গে সঙ্গে আসবে */
+  if(it.size <= 80 * 1024 * 1024){
+    it.fullUrl = url; /* মনে রাখি, আবার খুললে সঙ্গে সঙ্গে আসবে */
+    fullCache.set(it.id, url);
+    if(it.type === "photo" && !thumbCache.has(it.id)) cacheThumb(it, url);
+  }
   return url;
 }
 async function downloadItem(it, btn, dlBar, onStatus){
@@ -3048,14 +3358,33 @@ async function runUploadJob(job){
     job.fill.style.width = "100%";
     job.stat.className = "qstat";
     job.stat.textContent = "আপলোড শেষ, Saved Messages-এ জমা দিচ্ছি…";
+    /* ছবি হলে ছোট thumb বানিয়ে সঙ্গে পাঠাই — কার্ডে আসল ছবি দেখাতে
+       তখন পুরো ফাইল নামাতে হবে না। thumb বানানো না গেলে আগের মতোই যাবে। */
+    var thumbFile = await makeImageThumbFile(file);
+    var localThumbUrl = thumbFile ? URL.createObjectURL(thumbFile) : null;
     /* ফোল্ডারের লেবেল এই ক্যাপশনেই যাচ্ছে — পরে আলাদা edit লাগে না */
-    await client.sendFile("me", {
+    var sendOpts = {
       file: handle,
       forceDocument: true,
       parseMode: false,
+      thumb: thumbFile || undefined,
       caption: buildCaption(file.name, folder, false, "", file.name),
       attributes: [new window.TG.Api.DocumentAttributeFilename({ fileName: file.name })]
-    });
+    };
+    var sentMsg;
+    try{
+      sentMsg = await client.sendFile("me", sendOpts);
+    }catch(sendErr){
+      var sendMsgText = (sendErr && (sendErr.errorMessage || sendErr.message)) || "";
+      if(!thumbFile || !/THUMB|MEDIA_INVALID|PHOTO_INVALID|IMAGE_PROCESS_FAILED/.test(sendMsgText))
+        throw sendErr;
+      /* thumb-এর কারণে আটকালে thumb ছাড়াই জমা দিই (ফাইলটা ওঠানোই আছে) */
+      sendOpts.thumb = undefined;
+      sentMsg = await client.sendFile("me", sendOpts);
+    }
+    if(sentMsg && sentMsg.id && localThumbUrl)
+      thumbCache.set(sentMsg.id, localThumbUrl); /* আপলোডের পর কার্ডে সঙ্গে সঙ্গে ছবি */
+    else if(localThumbUrl) URL.revokeObjectURL(localThumbUrl);
     job.state = "done";
     job.stat.className = "qstat good";
     job.stat.textContent = "হয়ে গেছে ✓ " + (folder
@@ -3161,7 +3490,9 @@ window.TGCloud = {
   uploadPartsCore: uploadPartsCore,
   makeSpeedTracker: makeSpeedTracker,
   fmtSpeed: fmtSpeed,
-  fmtEta: fmtEta
+  fmtEta: fmtEta,
+  thumbCandidates: thumbCandidates,
+  sniffImageType: sniffImageType
 };
 })();
 </script>
