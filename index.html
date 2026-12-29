@@ -545,6 +545,93 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
 .menu-item .chev{color:var(--muted);font-size:20px;flex:none}
 .menu-item.danger{color:var(--red)}
 .menu-item.danger svg{color:var(--red)}
+
+/* ===== clean Files tab (folder list, like the reference) ===== */
+.files-top,.sortrow{display:none}
+body.logged-in[data-view="drive"] .topbar,
+body.logged-in[data-view="folders"] .topbar{display:none}
+body.logged-in[data-view="drive"] .wrap,
+body.logged-in[data-view="folders"] .wrap{max-width:900px;padding:6px 20px 124px}
+body.logged-in.bulk-open[data-view="drive"] .wrap,
+body.logged-in.bulk-open[data-view="folders"] .wrap{padding-bottom:236px}
+body[data-view="drive"] #chips,body[data-view="drive"] .toolbar,
+body[data-view="drive"] #folderSection .section-head,
+body[data-view="drive"] #summary,body[data-view="drive"] #uploadBox,
+body[data-view="folders"] #chips,body[data-view="folders"] .toolbar,
+body[data-view="folders"] #folderSection .section-head,
+body[data-view="folders"] #summary,body[data-view="folders"] #uploadBox{display:none!important}
+body[data-view="drive"] #resultCount,body[data-view="folders"] #resultCount{display:none}
+body[data-view="drive"] #resultCount.loading,
+body[data-view="folders"] #resultCount.loading{display:block;padding:18px 2px;
+  color:var(--muted);font-weight:600;margin:0}
+body[data-view="drive"] .files-top,body[data-view="folders"] .files-top{
+  display:flex;align-items:center;justify-content:flex-end;padding:8px 0 2px}
+.files-menu-btn{width:46px;height:46px;border-radius:50%;border:0;background:transparent;
+  color:var(--ink);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}
+.files-menu-btn:active{background:var(--chip)}
+body[data-view="drive"] .breadcrumb,body[data-view="folders"] .breadcrumb{
+  font-size:17px;font-weight:500;margin:10px 0 4px;gap:8px;flex-wrap:nowrap;
+  overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+body[data-view="drive"] .breadcrumb::-webkit-scrollbar,
+body[data-view="folders"] .breadcrumb::-webkit-scrollbar{display:none}
+.crumb-folder-ic{display:inline-flex;flex:none;color:#6e7a81}
+.crumb-folder-ic svg{width:32px;height:32px}
+body[data-view="drive"] .breadcrumb button,body[data-view="folders"] .breadcrumb button{
+  font-size:17px;font-weight:500;color:#c3ccd1;padding:4px 2px;white-space:nowrap;flex:none}
+body[data-view="drive"] .breadcrumb button:hover,
+body[data-view="folders"] .breadcrumb button:hover{background:transparent;color:#fff}
+body[data-view="drive"] .breadcrumb .crumb-cur,
+body[data-view="folders"] .breadcrumb .crumb-cur{
+  color:#2fb3c9;padding:4px 2px;white-space:nowrap;flex:none}
+body[data-view="drive"] .breadcrumb .crumb-sep,
+body[data-view="folders"] .breadcrumb .crumb-sep{color:#7d888f;font-size:13px;flex:none}
+body[data-view="drive"] .sortrow,body[data-view="folders"] .sortrow{
+  display:flex;align-items:center;gap:6px;padding:8px 0 14px}
+.sort-label{font-size:16.5px;color:var(--ink)}
+.sortrow .spacer{flex:1}
+.sort-field-btn{display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;
+  color:var(--ink);font-size:16.5px;font-weight:500;padding:8px 6px;border-radius:10px;min-height:44px}
+.sort-field-btn svg{width:21px;height:21px;color:#c3ccd1}
+.sort-field-btn:active{background:var(--chip)}
+.sort-divider{width:1px;height:24px;background:#3a4248;margin:0 4px;flex:none}
+.sort-dir-btn{width:44px;height:44px;border:0;background:transparent;color:var(--ink);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0}
+.sort-dir-btn svg{width:20px;height:20px;transition:transform .18s}
+.sort-dir-btn.asc svg{transform:scaleY(-1)}
+.sort-dir-btn:active{background:var(--chip)}
+@media (prefers-reduced-motion: reduce){.sort-dir-btn svg{transition:none}}
+body[data-view="drive"] #folderSection,body[data-view="folders"] #folderSection{margin:0}
+body[data-view="drive"] .folders,body[data-view="folders"] .folders{display:block;margin:0}
+.frow,.filerow{display:flex;align-items:center;gap:16px;padding:9px 6px;border-radius:14px;
+  cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent}
+.frow:hover,.filerow:hover{background:#191d20}
+.frow:active,.filerow:active{background:#1e2429}
+.frow:focus-visible,.filerow:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.frow-icon{display:inline-flex;flex:none;color:#3f8ea6}
+.frow-icon svg{width:56px;height:56px}
+.frow-main,.filerow-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.frow-name,.filerow-name{font-size:17.5px;font-weight:500;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow-count,.filerow-meta{color:#8f979d;font-size:14.5px;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filerow-name .fav-star{color:var(--gold);font-size:15px}
+.row-menu{width:42px;height:48px;border:0;background:transparent;color:#9aa4ab;flex:none;
+  font-size:21px;line-height:1;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.row-menu:active{background:var(--chip);color:#fff}
+body[data-view="drive"] .grid.filerows{display:block}
+.filerow .filerow-thumb{width:50px;height:50px;min-height:50px;border-radius:10px;flex:none;
+  background:#1e2225}
+.filerow .filerow-thumb .icon{font-size:26px}
+.filerow .filerow-thumb .play{font-size:19px}
+.filerow .filerow-thumb .dur{display:none}
+.filerow .check{top:6px;left:6px;width:30px;height:30px;font-size:16px}
+.filerow.selected{background:var(--blue-soft)}
+.filerow.selected .check{background:var(--blue)}
+.filerow .dl-progress{margin-top:7px}
+body[data-view="drive"] .empty,body[data-view="folders"] .empty{padding:56px 16px;text-align:left}
+body[data-view="drive"] #queue,body[data-view="folders"] #queue{margin-top:4px}
+body[data-view="drive"] #loadMoreBtn,body[data-view="folders"] #loadMoreBtn{margin-top:22px}
 </style>
 <script src="config.js"></script>
 </head>
@@ -645,7 +732,23 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
 
     <!-- cloud -->
     <div id="cloudArea" hidden>
+      <div class="files-top">
+        <button class="files-menu-btn" id="filesMenuBtn" type="button" aria-label="আরো কাজ">⋮</button>
+      </div>
       <nav class="breadcrumb" id="viewTitle" aria-label="তুমি এখন কোথায় আছো"></nav>
+      <div class="sortrow" id="sortRow">
+        <span class="sort-label">সাজাও</span>
+        <span class="spacer"></span>
+        <button class="sort-field-btn" id="sortFieldBtn" type="button" aria-label="কী অনুযায়ী সাজাবে বেছে নাও">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h13M4 12h9M4 17.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="sortFieldName">নাম</span>
+        </button>
+        <span class="sort-divider" aria-hidden="true"></span>
+        <button class="sort-dir-btn" id="sortDirBtn" type="button" aria-label="সাজানোর দিক উল্টে দাও">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.5v14m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="queue"></div>
 
       <div class="chips" id="chips">
         <button class="chip active" data-filter="all">সব</button>
@@ -667,6 +770,7 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
           <option value="new">সাজাও: নতুন আগে</option>
           <option value="old">সাজাও: পুরনো আগে</option>
           <option value="name">সাজাও: নাম অনুযায়ী</option>
+          <option value="namedesc">সাজাও: নাম (উল্টো)</option>
           <option value="big">সাজাও: বড় ফাইল আগে</option>
           <option value="small">সাজাও: ছোট ফাইল আগে</option>
         </select>
@@ -692,7 +796,6 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
       </button>
       <input type="file" id="fileInput" multiple hidden>
       <input type="file" id="folderInput" webkitdirectory hidden>
-      <div id="queue"></div>
 
       <div id="resultCount"></div>
       <div class="err" id="listErr"></div>
@@ -759,7 +862,7 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
       <p>টেলিগ্রামের Saved Messages-এ আসল ফোল্ডার বলে কিছু নেই। তাই এই অ্যাপ ফোল্ডারকে <b>লেবেল</b> হিসেবে রাখে — ফাইলের ক্যাপশনের শেষে ছোট্ট একটা লাইন জুড়ে দেয়, যেমন:</p>
       <div class="analogy"><b>[tgcloud] 📁 পড়াশোনা/গণিত ⭐</b><br>মানে: এই ফাইলটা “পড়াশোনা” ফোল্ডারের ভেতরের “গণিত” ফোল্ডারে আছে, আর এটা প্রিয় (★) করা।</div>
       <ul>
-        <li><b>নতুন ফোল্ডার</b> বাটনে ফোল্ডার বানাও, ফোল্ডারে ঢুকে আপলোড করলে ফাইল ওই ফোল্ডারেই যাবে।</li>
+        <li>ফাইল ট্যাবের উপরের <b>⋮ → নতুন ফোল্ডার</b> দিয়ে ফোল্ডার বানাও, ফোল্ডারে ঢুকে আপলোড করলে ফাইল ওই ফোল্ডারেই যাবে।</li>
         <li>যেকোনো ফাইলের <b>⋮ মেনু → ফোল্ডারে সরাও</b> দিয়ে ফাইল যেকোনো ফোল্ডারে (ভেতরের ফোল্ডারেও) নেওয়া যায়।</li>
         <li>ফোল্ডার <b>মুছলে ফাইল মুছবে না</b> — ফাইল আর ভেতরের ফোল্ডারগুলো এক ধাপ উপরে উঠে যাবে।</li>
         <li>লেবেলটা ফাইলের সঙ্গেই থাকে, তাই <b>অন্য ফোন বা কম্পিউটারে লগইন করলেও ফোল্ডার দেখতে পাবে</b>। শুধু একদম খালি ফোল্ডার (যাতে কোনো ফাইল নেই) এই ব্রাউজারেই মনে থাকে — ওতে একটা ফাইল রাখলেই সব জায়গায় দেখা যাবে।</li>
@@ -770,8 +873,8 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
       <ul>
         <li>হোম পর্দাটাই <b>গ্যালারি</b>: ছবি-ভিডিও মোবাইল গ্যালারির মতো সারি সারি দেখাবে, তারিখ অনুযায়ী ভাগ করা, ভিডিওর গায়ে সময় লেখা থাকবে। ছবিতে চাপ দিলে বড় হয়ে খুলবে — <b>আঙুল দিয়ে ডানে-বাঁয়ে টানলে (সোয়াইপ)</b> আগের-পরের ছবি আসবে, দুবার চাপ দিলে বা দুই আঙুলে টানলে জুম হবে।</li>
         <li>ছবির কার্ডে ফাঁকা আইকনের বদলে <b>আসল ছবিটাই</b> ছোট করে দেখাবে। প্রথমবার আসতে একটু সময় লাগতে পারে (ছবি আসার সময় ঘূর্ণি দেখাবে), তারপর মনে থাকবে বলে সঙ্গে সঙ্গে আসবে।</li>
-        <li>ফাইলের গায়ের <b>☆</b> চাপলে প্রিয় হবে, উপরের <b>★ প্রিয়</b> বাটনে শুধু প্রিয়গুলো দেখা যাবে।</li>
-        <li><b>বেছে নাও</b> চাপলে অনেকগুলো ফাইল একসঙ্গে বেছে ফোল্ডারে সরানো, প্রিয় করা বা মোছা যায়।</li>
+        <li>ফাইলের <b>⋮ মেনু</b> থেকে প্রিয় করা যায়, <b>মেনু → প্রিয়</b>-তে শুধু প্রিয়গুলো দেখা যাবে।</li>
+        <li>ফাইলে <b>লম্বা চাপ</b> দিলে বা <b>⋮ → বেছে নাও</b> চাপলে অনেকগুলো ফাইল একসঙ্গে বেছে ফোল্ডারে সরানো, প্রিয় করা বা মোছা যায়।</li>
         <li><b>নাম বদলাও</b> দিয়ে ফাইলের দেখানো নাম বদলানো যায়; আসল নামটা নিচে লেখা থাকবে, ডাউনলোড হবে নতুন নামেই।</li>
         <li>খোঁজা হয় <b>সব ফোল্ডারে একসঙ্গে</b> — ফলাফলের নিচে লেখা থাকবে ফাইলটা কোন ফোল্ডারে আছে।</li>
         <li>ভিডিও আর গানে চাপ দিলে অ্যাপের ভেতরেই চলবে। খুব বড় ভিডিও হলে আগে ডাউনলোড করে নেওয়াই ভালো।</li>
@@ -780,8 +883,8 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
 
       <h2>ফোল্ডারের ভেতরে ফোল্ডার</h2>
       <ul>
-        <li>ফোল্ডারের ভেতরে ঢুকে <b>আপলোড → নতুন ফোল্ডার</b> চাপলেই ওই ফোল্ডারের ভেতরে আরেকটা ফোল্ডার হবে। এভাবে <b>যত গভীর চাও</b> বানাতে পারো — ফোল্ডারের ভেতরে ফোল্ডার, তার ভেতরেও ফোল্ডার।</li>
-        <li>উপরে পথ দেখাবে, যেমন <b>ফাইল › পড়াশোনা › গণিত › অধ্যায় ১</b>। যেকোনো নামে চাপ দিলেই সেই ফোল্ডারে ফিরে যাবে। <b>↑ উপরে</b> চাপলে এক ধাপ উপরে উঠবে।</li>
+        <li>ফোল্ডারের ভেতরে ঢুকে উপরের <b>⋮ → নতুন ফোল্ডার</b> (বা <b>আপলোড → নতুন ফোল্ডার</b>) চাপলেই ওই ফোল্ডারের ভেতরে আরেকটা ফোল্ডার হবে। এভাবে <b>যত গভীর চাও</b> বানাতে পারো — ফোল্ডারের ভেতরে ফোল্ডার, তার ভেতরেও ফোল্ডার।</li>
+        <li>উপরে পথ দেখাবে, যেমন <b>ফাইল › পড়াশোনা › গণিত › অধ্যায় ১</b>। যেকোনো নামে চাপ দিলেই সেই ফোল্ডারে ফিরে যাবে।</li>
         <li>কোনো ফোল্ডারে ঢুকলে শুধু তার <b>ঠিক ভেতরের</b> ফোল্ডার আর ফাইল দেখাবে, গভীরেরগুলো নয়।</li>
         <li>ফোল্ডারের <b>নাম বদলালে</b> ভেতরের সব ফোল্ডার আর ফাইলের লেবেল একসঙ্গে বদলে যাবে।</li>
         <li>ফোল্ডার <b>মুছলে ফাইল মুছবে না</b> — ফাইল আর ভেতরের ফোল্ডারগুলো এক ধাপ উপরের ফোল্ডারে উঠে যাবে।</li>
@@ -791,7 +894,7 @@ body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bott
       <h2>নিচের তিনটা ট্যাব</h2>
       <ul>
         <li><b>গ্যালারি</b> — হোম পর্দা। ছবি-ভিডিও তারিখ অনুযায়ী সারি সারি দেখাবে, উপরে খোঁজার বাক্স আর আপলোড বাটন। ছবিতে চাপ দিলেই বড় হয়ে খুলবে।</li>
-        <li><b>ফাইল</b> — সব ফাইল আর ফোল্ডার, ছবি/ভিডিও/ফাইল ভাগ, সাজানো আর অনেকগুলো একসঙ্গে বেছে নেওয়ার কাজ এখানে।</li>
+        <li><b>ফাইল</b> — একদম পরিষ্কার তালিকা: উপরে পথ আর <b>সাজাও</b> (নাম/তারিখ/আকার, ↑↓ দিয়ে দিক বদলানো যায়), তার নিচে ফোল্ডার, তার নিচে ফাইল। ফোল্ডারে চাপ দিলে ভেতরে ঢুকবে, ফাইলের <b>⋮</b>-তে সব কাজ, লম্বা চাপে বাছাই। উপরের ডানদিকের <b>⋮</b>-তে নতুন ফোল্ডার, বেছে নাও আর আবার লোড।</li>
         <li><b>মেনু</b> — প্রিয়, সাম্প্রতিক, ফোল্ডারসমূহ, হিসাব, সহজ গাইড আর লগআউট এখানে।</li>
       </ul>
       <h2>আর যা যা আছে</h2>
@@ -1013,8 +1116,8 @@ var viewFolder = "";      /* ফোল্ডারের পুরো পথ: ""
 var navView = "gallery";  /* gallery(হোম) | drive(ফাইল) | menu | recent | starred | folders | storage | guide */
 var viewMode = lsGet(LS.view) || "gallery";
 if(["grid","list","gallery"].indexOf(viewMode) < 0) viewMode = "gallery";
-var sortMode = lsGet(LS.sort) || "new";
-if(["new","old","name","big","small"].indexOf(sortMode) < 0) sortMode = "new";
+var sortMode = lsGet(LS.sort) || "name";
+if(["new","old","name","namedesc","big","small"].indexOf(sortMode) < 0) sortMode = "name";
 var selectMode = false, selected = {};
 var loading = false, busy = false;
 /* থাম্বনেইলের ক্যাশ: message id -> object URL। তালিকা আবার লোড হলেও
@@ -1661,6 +1764,113 @@ $("viewSeg").addEventListener("click", function(e){
 $("sortSelect").addEventListener("change", function(){
   sortMode = this.value; lsSet(LS.sort, sortMode); renderList();
 });
+/* ফাইল ট্যাবের সাজানোর সারি: ক্ষেত্র (নাম/তারিখ/আকার) + দিক (↑/↓)।
+   ভেতরে আগের sortMode-ই থাকে, যাতে অন্য পর্দার সাজানোও একই থাকে। */
+function sortField(){
+  if(sortMode === "name" || sortMode === "namedesc") return "name";
+  if(sortMode === "big" || sortMode === "small") return "size";
+  return "date";
+}
+function sortDir(){
+  return (sortMode === "old" || sortMode === "name" || sortMode === "small") ? "asc" : "desc";
+}
+function setSort(field, dir){
+  sortMode = field === "name" ? (dir === "asc" ? "name" : "namedesc")
+    : field === "size" ? (dir === "desc" ? "big" : "small")
+    : (dir === "desc" ? "new" : "old");
+  lsSet(LS.sort, sortMode);
+  $("sortSelect").value = sortMode;
+  renderList();
+}
+function syncSortRow(){
+  var names = { name:"নাম", date:"তারিখ", size:"আকার" };
+  $("sortFieldName").textContent = names[sortField()];
+  $("sortDirBtn").classList.toggle("asc", sortDir() === "asc");
+  $("sortDirBtn").setAttribute("aria-label",
+    sortDir() === "asc" ? "এখন ছোট থেকে বড় — উল্টে দিতে চাপ দাও"
+                        : "এখন বড় থেকে ছোট — উল্টে দিতে চাপ দাও");
+}
+$("sortDirBtn").addEventListener("click", function(){
+  setSort(sortField(), sortDir() === "asc" ? "desc" : "asc");
+});
+$("sortFieldBtn").addEventListener("click", function(){
+  var cur = sortField();
+  openDialog(function(content, actions){
+    content.appendChild(el("h2", null, "কী অনুযায়ী সাজাবে?"));
+    var list = el("div", "sheet-list");
+    [["name","নাম","অক্ষর অনুযায়ী"], ["date","তারিখ","নতুন-পুরনো অনুযায়ী"],
+     ["size","আকার","ফাইলের আকার অনুযায়ী"]].forEach(function(row){
+      var btn = el("button", "sheet-item"); btn.type = "button";
+      btn.appendChild(el("span", "nic", cur === row[0] ? "✓" : ""));
+      var t = el("span", null, row[1]);
+      t.appendChild(el("span", "sub", row[2]));
+      btn.appendChild(t);
+      btn.addEventListener("click", function(){
+        closeModal();
+        if(row[0] === cur) return;
+        /* নতুন ক্ষেত্রে স্বাভাবিক দিক: নাম অ-হ, তারিখ নতুন আগে, আকার বড় আগে */
+        setSort(row[0], row[0] === "name" ? "asc" : "desc");
+      });
+      list.appendChild(btn);
+    });
+    content.appendChild(list);
+    dialogButtons(actions, [{ label:"বাতিল", onClick:function(){ closeModal(); } }]);
+  });
+});
+/* ফাইল ট্যাবের উপরের ⋮ : নতুন ফোল্ডার / বেছে নাও / আবার লোড */
+$("filesMenuBtn").addEventListener("click", function(){
+  openDialog(function(content, actions){
+    content.appendChild(el("h2", null,
+      navView === "drive" && viewFolder ? folderLeaf(viewFolder) : "ফাইল"));
+    var list = el("div", "sheet-list");
+    function item(icon, label, sub, fn){
+      var btn = el("button", "sheet-item"); btn.type = "button";
+      btn.appendChild(el("span", "nic", icon));
+      var t = el("span", null, label);
+      if(sub) t.appendChild(el("span", "sub", sub));
+      btn.appendChild(t);
+      btn.addEventListener("click", function(){ closeModal(); fn(); });
+      list.appendChild(btn);
+    }
+    item("🗂️", "নতুন ফোল্ডার",
+      navView === "drive" && viewFolder
+        ? "“" + folderLeaf(viewFolder) + "”-এর ভেতরে হবে" : "ফাইলের মূলে হবে",
+      function(){ createFolderDialog(); });
+    item("☑", selectMode ? "বাছাই বন্ধ করো" : "বেছে নাও",
+      selectMode ? "" : "অনেকগুলো ফাইল একসঙ্গে সরানো, প্রিয় বা মোছার জন্য",
+      function(){ setSelectMode(!selectMode); });
+    item("↻", "আবার লোড করো", "টেলিগ্রাম থেকে নতুন করে তালিকা আনবে", function(){
+      searchMode = false; $("searchInput").value = ""; syncSearchClear(); refreshList();
+    });
+    content.appendChild(list);
+    dialogButtons(actions, [{ label:"বাতিল", onClick:function(){ closeModal(); } }]);
+  });
+});
+/* লম্বা চাপ (long-press): ফাইলে বাছাই শুরু, ফোল্ডারে তার মেনু।
+   চাপের পরের click-টা যেন আবার কাজ না করে, সেটা আটকে দিই। */
+function addLongPress(elm, fn){
+  var timer = null, startX = 0, startY = 0, firedAt = 0;
+  function cancel(){ if(timer){ clearTimeout(timer); timer = null; } }
+  elm.addEventListener("pointerdown", function(e){
+    if(e.button != null && e.button !== 0) return;
+    startX = e.clientX; startY = e.clientY;
+    cancel();
+    timer = setTimeout(function(){
+      timer = null; firedAt = Date.now();
+      if(navigator.vibrate) try{ navigator.vibrate(15); }catch(err){}
+      fn();
+    }, 550);
+  });
+  elm.addEventListener("pointermove", function(e){
+    if(timer && (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10)) cancel();
+  });
+  elm.addEventListener("pointerup", cancel);
+  elm.addEventListener("pointercancel", cancel);
+  elm.addEventListener("pointerleave", cancel);
+  elm.addEventListener("click", function(e){
+    if(Date.now() - firedAt < 700){ e.stopPropagation(); e.preventDefault(); }
+  }, true);
+}
 function setSelectMode(on){
   selectMode = on;
   if(!on) selected = {};
@@ -1989,6 +2199,7 @@ function visibleItems(){
   }
   if(sortMode === "old") list.sort(function(a,b){ return a.date - b.date || a.id - b.id; });
   else if(sortMode === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name, "bn"); });
+  else if(sortMode === "namedesc") list.sort(function(a,b){ return b.name.localeCompare(a.name, "bn"); });
   else if(sortMode === "big") list.sort(function(a,b){ return b.size - a.size; });
   else if(sortMode === "small") list.sort(function(a,b){ return a.size - b.size; });
   else list.sort(function(a,b){ return b.date - a.date || b.id - a.id; });
@@ -2002,49 +2213,99 @@ function folderCount(path){
 function subtreeCount(path){
   return items.filter(function(it){ return isInSubtree(it.folder, path); }).length;
 }
+var FOLDER_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+  '<path d="M2.5 5.5A2.5 2.5 0 0 1 5 3h4.2a2 2 0 0 1 1.6.8L12.5 6H19a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 19H5a2.5 2.5 0 0 1-2.5-2.5v-11Z" fill="currentColor"/></svg>';
+function folderMenu(path){
+  openDialog(function(content, actions){
+    content.appendChild(el("h2", null, folderLeaf(path)));
+    content.appendChild(el("p", "muted", folderPretty(path)));
+    var list = el("div", "sheet-list");
+    function item(icon, label, fn, danger){
+      var btn = el("button", "sheet-item" + (danger ? " danger" : "")); btn.type = "button";
+      btn.appendChild(el("span", "nic", icon));
+      btn.appendChild(el("span", null, label));
+      btn.addEventListener("click", function(){ closeModal(); fn(); });
+      list.appendChild(btn);
+    }
+    item("📁", "খোলো", function(){ openFolder(path); });
+    item("🗂️", "ভেতরে নতুন ফোল্ডার", function(){
+      openFolder(path); createFolderDialog();
+    });
+    item("✎", "নাম বদলাও", function(){ renameFolderDialog(path); });
+    item("🗑", "ফোল্ডার মুছো", function(){ deleteFolderDialog(path); }, true);
+    content.appendChild(list);
+    dialogButtons(actions, [{ label:"বাতিল", onClick:function(){ closeModal(); } }]);
+  });
+}
+function childFolders(){
+  var parent = navView === "folders" ? "" : viewFolder;
+  return folders.filter(function(f){ return folderParent(f) === parent; });
+}
 function renderFolders(){
   var grid = $("folderGrid");
   grid.innerHTML = "";
   var parent = navView === "folders" ? "" : viewFolder;
   $("folderHead").textContent = navView === "folders" ? "সব ফোল্ডার"
     : parent ? "“" + folderLeaf(parent) + "”-এর ভেতরের ফোল্ডার" : "ফোল্ডার";
-  var children = folders.filter(function(f){
-    return navView === "folders" ? folderParent(f) === "" : folderParent(f) === parent;
-  }).sort(function(a,b){ return folderLeaf(a).localeCompare(folderLeaf(b), "bn"); });
+  /* ফোল্ডারও ফাইলের মতোই সাজে: নাম / তারিখ (ভেতরের সবচেয়ে নতুন ফাইল) /
+     আকার (ভেতরের সব ফাইলের মোট) */
+  function folderKey(path){
+    var newest = 0, totalSize = 0;
+    items.forEach(function(it){
+      if(isInSubtree(it.folder, path)){
+        if(it.date > newest) newest = it.date;
+        totalSize += it.size || 0;
+      }
+    });
+    return { date:newest, size:totalSize };
+  }
+  var children = childFolders().sort(function(a, b){
+    var byName = folderLeaf(a).localeCompare(folderLeaf(b), "bn");
+    if(sortMode === "namedesc") return -byName;
+    if(sortMode === "name") return byName;
+    var ka = folderKey(a), kb = folderKey(b);
+    if(sortMode === "new") return kb.date - ka.date || byName;
+    if(sortMode === "old") return ka.date - kb.date || byName;
+    if(sortMode === "big") return kb.size - ka.size || byName;
+    if(sortMode === "small") return ka.size - kb.size || byName;
+    return byName;
+  });
   if(!children.length){
-    var none = el("p", "muted small-text", navView === "folders"
-      ? "এখনো কোনো ফোল্ডার নেই। + নতুন ফোল্ডার চাপ দিয়ে প্রথমটা বানাও।"
-      : "এখানে কোনো ফোল্ডার নেই। + নতুন ফোল্ডার চাপলে এখানেই একটা হবে।");
-    none.style.gridColumn = "1 / -1";
-    grid.appendChild(none);
+    if(navView === "folders"){
+      grid.appendChild(el("p", "muted small-text",
+        "এখনো কোনো ফোল্ডার নেই। উপরের ⋮ থেকে নতুন ফোল্ডার বানাও।"));
+    }
     return;
   }
   children.forEach(function(path){
-    var direct = folderCount(path), total = subtreeCount(path);
+    var direct = folderCount(path);
     var subCount = folders.filter(function(f){ return folderParent(f) === path; }).length;
-    var c = el("div", "folder-card");
-    c.setAttribute("role", "button"); c.tabIndex = 0;
-    c.addEventListener("keydown", function(e){
+    var count = direct + subCount;
+    var row = el("div", "frow");
+    row.setAttribute("role", "button"); row.tabIndex = 0;
+    row.setAttribute("aria-label", folderLeaf(path) + " ফোল্ডার খোলো");
+    row.addEventListener("keydown", function(e){
       if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openFolder(path); }
     });
-    c.appendChild(el("span", "ficon", "📁"));
-    c.appendChild(el("span", "fname", folderLeaf(path)));
-    c.appendChild(el("span", "fcount",
-      bn(direct) + "টা ফাইল" +
-      (total !== direct ? " • ভেতরে মোট " + bn(total) + "টা" : "") +
-      (subCount ? " • " + bn(subCount) + "টা ফোল্ডার" : "") +
-      (exhausted ? "" : " (লোড হওয়া)")));
-    c.addEventListener("click", function(){ openFolder(path); });
-    var wrap = el("span", "folder-tools");
-    var ren = el("button", null, "✎"); ren.type = "button";
-    ren.title = "নাম বদলাও"; ren.setAttribute("aria-label", folderLeaf(path) + " ফোল্ডারের নাম বদলাও");
-    ren.addEventListener("click", function(e){ e.stopPropagation(); renameFolderDialog(path); });
-    var del = el("button", null, "🗑"); del.type = "button";
-    del.title = "ফোল্ডার মুছো"; del.setAttribute("aria-label", folderLeaf(path) + " ফোল্ডার মুছো");
-    del.addEventListener("click", function(e){ e.stopPropagation(); deleteFolderDialog(path); });
-    wrap.appendChild(ren); wrap.appendChild(del);
-    c.appendChild(wrap);
-    grid.appendChild(c);
+    var icon = el("span", "frow-icon"); icon.innerHTML = FOLDER_SVG;
+    row.appendChild(icon);
+    var main = el("span", "frow-main");
+    main.appendChild(el("span", "frow-name", folderLeaf(path)));
+    main.appendChild(el("span", "frow-count",
+      bn(count) + "টা আইটেম" + (exhausted ? "" : " (লোড হওয়া)")));
+    row.appendChild(main);
+    var menuBtn = el("button", "row-menu", "⋮"); menuBtn.type = "button";
+    menuBtn.setAttribute("aria-label", folderLeaf(path) + " ফোল্ডার — আরো কাজ");
+    menuBtn.addEventListener("click", function(e){
+      e.stopPropagation(); folderMenu(path);
+    });
+    row.appendChild(menuBtn);
+    row.addEventListener("click", function(){ openFolder(path); });
+    addLongPress(row, function(){ folderMenu(path); });
+    row.addEventListener("contextmenu", function(e){
+      e.preventDefault(); folderMenu(path);
+    });
+    grid.appendChild(row);
   });
 }
 function storageBreakdown(list){
@@ -2182,12 +2443,17 @@ function renderBreadcrumb(loadingText){
     b.addEventListener("click", fn);
     nav.appendChild(b);
   }
-  function sep(){ nav.appendChild(el("span", "crumb-sep", "›")); }
+  function sep(){ nav.appendChild(el("span", "crumb-sep", "▸")); }
+  function folderIcon(){
+    var ic = el("span", "crumb-folder-ic"); ic.innerHTML = FOLDER_SVG;
+    nav.appendChild(ic);
+  }
   if(searchMode){
     crumb("খোঁজার ফলাফল", null, true);
     return;
   }
   if(navView === "drive"){
+    folderIcon(); sep();
     crumb("ফাইল", function(){ openFolder(""); }, !viewFolder);
     if(viewFolder){
       var parts = viewFolder.split("/"), acc = "";
@@ -2198,14 +2464,15 @@ function renderBreadcrumb(loadingText){
           crumb(part, function(){ openFolder(path); }, last);
         })(acc, i === parts.length - 1);
       });
-      var up = el("button", "btn small", "↑ উপরে"); up.type = "button";
-      up.style.marginLeft = "8px";
-      up.addEventListener("click", function(){ openFolder(folderParent(viewFolder)); });
-      nav.appendChild(up);
     }
     return;
   }
-  var titles = { recent:"সাম্প্রতিক", starred:"★ প্রিয়", folders:"ফোল্ডারসমূহ",
+  if(navView === "folders"){
+    folderIcon(); sep();
+    crumb("ফোল্ডারসমূহ", null, true);
+    return;
+  }
+  var titles = { recent:"সাম্প্রতিক", starred:"★ প্রিয়",
                  gallery:"গ্যালারি", storage:"হিসাব" };
   crumb(titles[navView] || "আমার ড্রাইভ", null, true);
 }
@@ -2217,6 +2484,7 @@ function renderList(loadingText){
   renderSummary();
   renderBulkBar();
   updateUploadHint();
+  syncSortRow();
   renderBreadcrumb(loadingText);
   var visible = visibleItems();
   var q = searchMode ? $("searchInput").value.trim() : "";
@@ -2247,7 +2515,8 @@ function renderList(loadingText){
       (currentFilter !== "all" && navView !== "starred" ? " এই ভাগে" : "") +
       (exhausted ? " — এটাই সব।" : " — আরো পুরনো থাকতে পারে।");
   }
-  var showEmpty = !visible.length && !loadingText && navView !== "folders";
+  var showEmpty = !visible.length && !loadingText && navView !== "folders" &&
+    !(navView === "drive" && !searchMode && childFolders().length);
   $("emptyState").hidden = !showEmpty;
   if(showEmpty){
     $("emptyText").textContent = q
@@ -2271,6 +2540,11 @@ function renderList(loadingText){
   grid.innerHTML = ""; gal.innerHTML = "";
   if(navView === "folders" && !searchMode){
     grid.hidden = true; gal.hidden = true;
+  }else if(navView === "drive" && !searchMode){
+    /* ফাইল ট্যাব: ফোল্ডারের নিচে পরিষ্কার ফাইলের সারি, কার্ড নয় */
+    gal.hidden = true; grid.hidden = false;
+    grid.className = "grid filerows";
+    visible.forEach(function(it){ grid.appendChild(fileRow(it)); });
   }else if(viewMode === "gallery" && navView !== "storage"){
     grid.hidden = true; gal.hidden = false;
     renderGallery(gal, visible);
@@ -2337,6 +2611,60 @@ function thumbContent(it, thumbEl, gallery){
       if(it.duration) thumbEl.appendChild(el("span", "dur", fmtDur(it.duration)));
     }
   }
+}
+/* ফাইল ট্যাবের পরিষ্কার সারি: ছোট ছবি/আইকন, নাম, আকার-তারিখ, ⋮।
+   চাপ দিলে খুলবে, লম্বা চাপে বাছাই শুরু, ⋮-তে সব কাজ। */
+function fileRow(it){
+  var row = el("div", "filerow" + (selected[it.id] ? " selected" : ""));
+  row.setAttribute("role", "button"); row.tabIndex = 0;
+  row.setAttribute("aria-label", it.name);
+  var thumb = el("div", "thumb filerow-thumb");
+  thumbContent(it, thumb, false);
+  if(selectMode) thumb.appendChild(el("span", "check", selected[it.id] ? "✓" : ""));
+  row.appendChild(thumb);
+  var main = el("div", "filerow-main");
+  var nameEl = el("div", "filerow-name");
+  nameEl.appendChild(document.createTextNode(it.name));
+  if(it.fav){
+    var star = el("span", "fav-star", " ★");
+    nameEl.appendChild(star);
+  }
+  main.appendChild(nameEl);
+  main.appendChild(el("div", "filerow-meta",
+    (it.size ? fmtSize(it.size) + " • " : "") + fmtDate(it.date) +
+    (it.duration ? " • " + fmtDur(it.duration) : "")));
+  var dlBar = el("div", "dl-progress");
+  dlBar.innerHTML = '<div class="bar"><i></i></div><div class="qstat"></div>';
+  main.appendChild(dlBar);
+  row.appendChild(main);
+  if(!selectMode){
+    var menuBtn = el("button", "row-menu", "⋮"); menuBtn.type = "button";
+    menuBtn.setAttribute("aria-label", it.name + " — আরো কাজ");
+    menuBtn.addEventListener("click", function(e){
+      e.stopPropagation(); fileMenu(it, dlBar);
+    });
+    row.appendChild(menuBtn);
+  }
+  row.addEventListener("click", function(){
+    if(selectMode) toggleSelect(it); else previewItem(it);
+  });
+  row.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      if(selectMode) toggleSelect(it); else previewItem(it);
+    }
+  });
+  addLongPress(row, function(){
+    if(selectMode) return;
+    selected[it.id] = true;
+    setSelectMode(true);
+    toast("বাছাই শুরু হয়েছে — আরো ফাইলে চাপ দিয়ে বেছে নাও।");
+  });
+  row.addEventListener("contextmenu", function(e){
+    e.preventDefault();
+    if(!selectMode) fileMenu(it, dlBar);
+  });
+  return row;
 }
 function fileCard(it){
   var card = el("div", "file-card" + (selected[it.id] ? " selected" : ""));
@@ -2750,6 +3078,9 @@ function fileMenu(it, dlBar){
     item(it.fav ? "★" : "☆", it.fav ? "প্রিয় থেকে সরাও" : "প্রিয় করো",
       function(){ toggleFav(it); });
     item("⧉", "কপি বানাও", function(){ makeCopyDialog(it); });
+    item("☑", "বেছে নাও", function(){
+      selected[it.id] = true; setSelectMode(true);
+    });
     item("🗑", "মুছো", function(){ deleteItemsDialog([it]); }, true);
     content.appendChild(list);
     dialogButtons(actions, [{ label:"বাতিল", onClick:function(){ closeModal(); } }]);
