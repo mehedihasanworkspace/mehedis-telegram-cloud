@@ -451,6 +451,14 @@ body.logged-in .footer-note{display:none}
 .empty .icon{display:none}
 .empty{padding:64px 24px}
 #loadMoreBtn{border-radius:999px;background:transparent;color:var(--ink)}
+/* সব ফাইল লোডের প্রগ্রেস: পাতলা, পরিষ্কার — হোমের ক্লিন ভাব নষ্ট করে না */
+#loadProgress{margin:14px 16px 6px}
+body[data-view="drive"] #loadProgress,body[data-view="folders"] #loadProgress{margin:10px 0 6px}
+#loadProgressText{font-size:14.5px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.loadbar{height:5px;border-radius:999px;background:var(--chip);overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;border-radius:999px;background:var(--blue);
+  transition:width .35s ease}
+@media (prefers-reduced-motion: reduce){.loadbar i{transition:none}}
 
 /* top row: circular upload + wide search pill, nothing else when logged in */
 .topbar{padding:14px 16px 10px;gap:14px;background:var(--bg)}
@@ -933,6 +941,10 @@ body:not(.logged-in) .guide-back{display:none}
       <input type="file" id="fileInput" multiple hidden>
       <input type="file" id="folderInput" webkitdirectory hidden>
 
+      <div id="loadProgress" hidden role="status" aria-live="polite">
+        <div id="loadProgressText">লোড হচ্ছে…</div>
+        <div class="loadbar"><i id="loadProgressBar"></i></div>
+      </div>
       <div id="resultCount"></div>
       <div class="err" id="listErr"></div>
       <div class="grid" id="fileGrid"></div>
@@ -941,7 +953,7 @@ body:not(.logged-in) .guide-back{display:none}
         <span class="icon">🗂️</span>
         <div id="emptyText">এখনো কোনো ফাইল নেই। নিচের আপলোড বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।</div>
       </div>
-      <button class="btn center-btn" id="loadMoreBtn" hidden>আরো পুরনো ফাইল দেখাও</button>
+      <button class="btn center-btn" id="loadMoreBtn" hidden>আরো দেখাও</button>
     </div>
   </section>
 
@@ -1051,6 +1063,7 @@ body:not(.logged-in) .guide-back{display:none}
         <li>ফাইলে <b>লম্বা চাপ</b> দিলে বা <b>⋮ → বেছে নাও</b> চাপলে অনেকগুলো ফাইল একসঙ্গে বেছে ফোল্ডারে সরানো, প্রিয় করা বা মোছা যায়।</li>
         <li><b>নাম বদলাও</b> দিয়ে ফাইলের দেখানো নাম বদলানো যায়; আসল নামটা নিচে লেখা থাকবে, ডাউনলোড হবে নতুন নামেই।</li>
         <li>খোঁজা হয় <b>সব ফোল্ডারে একসঙ্গে</b> — ফলাফলের নিচে লেখা থাকবে ফাইলটা কোন ফোল্ডারে আছে।</li>
+        <li>লগইন করলেই <b>Saved Messages-এর সব ফাইল</b> নিজে নিজে লোড হবে, যতগুলোই থাকুক। উপরে কয়টা লোড হলো দেখাবে, আর লোড চলার সময়ও গ্যালারি, ফাইল আর খোঁজা ব্যবহার করা যাবে। পরেরবার অ্যাপ খুললে আগের তালিকা <b>সঙ্গে সঙ্গে</b> দেখাবে, পেছনে নতুন করে যাচাই হবে।</li>
         <li>ভিডিও আর গানে চাপ দিলে অ্যাপের ভেতরেই চলবে। খুব বড় ভিডিও হলে আগে ডাউনলোড করে নেওয়াই ভালো।</li>
       </ul>
 
@@ -1078,7 +1091,7 @@ body:not(.logged-in) .guide-back{display:none}
         <li>প্রতিটা ফাইলের <b>⋮</b> বাটনে সব কাজ: খোলো, ডাউনলোড, বিস্তারিত, নাম বদলাও, ফোল্ডারে সরাও, প্রিয়, <b>কপি বানাও</b>, মুছো।</li>
         <li><b>কপি বানাও</b> চাপলে একই ফাইলের আরেকটা কপি Saved Messages-এ জমা হবে, নামের শেষে “(কপি)” লেখা থাকবে। বড় ফাইলে কপি হতে সময় লাগবে, কারণ ফাইলটা নামিয়ে আবার ওঠাতে হয়।</li>
         <li><b>বিস্তারিত</b>-তে ফাইলের নাম, আসল নাম, ধরন, আকার, তারিখ আর কোন ফোল্ডারে আছে — সব দেখা যাবে।</li>
-        <li><b>মেনু</b>-তে হিসাবের সারাংশ, আর <b>মেনু → ডেটা ও স্টোরেজ</b>-এ দেখাবে লোড হওয়া ফাইলগুলোর মোট আকার, ছবি-ভিডিও-ফাইল আলাদা করে, আর সবচেয়ে বড় ফাইলগুলো (⋮ থেকে মুছলেই জায়গা খালি)। টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না, তাই এখানে “কতটুকু বাকি” বলে কিছু নেই।</li>
+        <li><b>মেনু</b>-তে হিসাবের সারাংশ, আর <b>মেনু → ডেটা ও স্টোরেজ</b>-এ দেখাবে সব ফাইলের মোট আকার, ছবি-ভিডিও-ফাইল আলাদা করে, আর সবচেয়ে বড় ফাইলগুলো (⋮ থেকে মুছলেই জায়গা খালি)। টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না, তাই এখানে “কতটুকু বাকি” বলে কিছু নেই।</li>
         <li><b>মেনু → সিঙ্ক্রোনাইজেশন</b>-এ তিনটা সুইচ: <b>অটো রিফ্রেশ</b> (অ্যাপে ফিরলে নতুন ফাইল নিজে লোড), <b>অটো অ্যালবাম</b> (গ্যালারি তারিখের বদলে ফোল্ডারের নাম অনুযায়ী ভাগ), <b>সার্চ ইনডেক্স</b> (খোঁজা দ্রুত করতে নামের তালিকা এই ব্রাউজারে রাখা)। ওখান থেকেই <b>ডুপ্লিকেট</b> খুঁজে বাড়তি কপি মোছা যায়, আর একবারে পুরো ফোল্ডার আপলোড করা যায়।</li>
         <li><b>মেনু → ডাউনলোড ম্যানেজার</b>-এ এই ব্রাউজার থেকে ডাউনলোড করা ফাইলের ইতিহাস থাকে। <b>মেনু → ডেস্কটপ</b>-এ কম্পিউটারে খোলার লিংক, <b>অ্যাপ সম্পর্কে</b>-তে প্রশ্নোত্তর আর গোপনীয়তার কথা।</li>
         <li>উপরের <b>খোঁজার বাক্সে</b> নাম লিখলে সব ফোল্ডারে একসঙ্গে খুঁজবে।</li>
@@ -1290,6 +1303,15 @@ function applyCredState(){
 var items = [];           /* {msg,id,name,originalName,displayName,folder,fav,captionClean,size,date,type,mime,audio,duration,thumbUrl,fullUrl,hasThumb} */
 var folders = [];
 var offsetId = 0, exhausted = false, searchMode = false, currentFilter = "all";
+/* সব ফাইল লোডের হিসাব: itemById দিয়ে ডুপ্লিকেট আটকাই, loadGen দিয়ে
+   পুরনো (বাতিল হওয়া) লোডের ফল ফেলে দিই। */
+var itemById = {};
+var totalMessages = 0, scannedMessages = 0;
+var loadGen = 0, currentLoad = null, loadError = null, refreshQueued = false;
+var loadSeen = null, loadPreExisting = null, loadCallbacks = [];
+var lastProgressRenderAt = 0, progressRenderTimer = null;
+var PAGE_SIZE = 100;              /* একবারে ১০০টা মেসেজ, শেষ পর্যন্ত পেজ ধরে ধরে */
+var RENDER_STEP = 300, renderLimit = RENDER_STEP, lastRenderSig = "";
 var viewFolder = "";      /* ফোল্ডারের পুরো পথ: "" = মূল (আমার ড্রাইভ), "A/B/C" = গভীরের ফোল্ডার */
 var navView = "gallery";  /* gallery(হোম) | drive(ফাইল) | menu | recent | starred | folders | storage | guide */
 var viewMode = lsGet(LS.view) || "gallery";
@@ -1477,7 +1499,7 @@ function setNav(view){
   if(view === "menu"){ showPanel("menu"); renderMenu(); syncNav(); window.scrollTo(0, 0); return; }
   if(SUB_VIEWS.indexOf(view) >= 0){ showPanel("sub"); renderSub(view); syncNav(); window.scrollTo(0, 0); return; }
   showPanel("files");
-  if(searchMode){ searchMode = false; $("searchInput").value = ""; syncSearchClear(); refreshList(); }
+  if(searchMode){ clearSearchState(); resumeLoadIfNeeded(); }
   if(view === "drive"){ viewFolder = ""; currentFilter = "all"; syncChips();
     if(viewMode === "gallery"){ viewMode = "grid"; lsSet(LS.view, viewMode); syncViewSeg(); } }
   if(view === "recent"){ currentFilter = "all"; syncChips();
@@ -1764,9 +1786,11 @@ async function enterCloud(){
   $("searchWrap").hidden = false; $("topSpacer").hidden = true;
   navView = "gallery"; viewFolder = ""; viewMode = "gallery"; currentFilter = "all";
   lsSet(LS.view, viewMode); syncChips(); syncViewSeg();
-  showPanel("files"); syncNav(); renderMenu();
+  showPanel("files"); syncNav();
+  hydrateCachedItems();   /* আগের তালিকা সঙ্গে সঙ্গে, তারপর পেছনে সব নতুন করে লোড */
+  renderMenu(); renderList();
   saveSession();
-  await refreshList();
+  refreshList();          /* অপেক্ষা করি না — লোড চলতে চলতেই অ্যাপ ব্যবহার করা যাবে */
 }
 
 $("logoutBtn").addEventListener("click", function(){
@@ -1781,7 +1805,11 @@ $("logoutBtn").addEventListener("click", function(){
       thumbCache.clear(); fullCache.clear(); thumbFailed.clear();
       thumbQueue = []; thumbPending.clear();
       if(thumbObserver) thumbObserver.disconnect();
-      client = null; items = []; folders = []; offsetId = 0; exhausted = false;
+      loadGen++; currentLoad = null; loading = false; refreshQueued = false;
+      loadSeen = null; loadPreExisting = null; loadCallbacks = [];
+      totalMessages = 0; scannedMessages = 0; renderLimit = RENDER_STEP;
+      client = null; items = []; itemById = {}; folders = []; offsetId = 0; exhausted = false;
+      updateLoadProgress();
       searchMode = false; localSearch = false; searchIds = null;
       viewFolder = ""; navView = "gallery"; viewMode = "gallery";
       selectMode = false; selected = {}; syncSearchClear();
@@ -1790,7 +1818,7 @@ $("logoutBtn").addEventListener("click", function(){
       currentFilter = "all";
       /* মালিকের পরীক্ষার চাবি মোছা হয় না, যাতে লগআউটের পর অন্য
          নম্বর দিয়েও ঢোকা যায়। সবার চাবি তো কোডের CONFIG-এই থাকে। */
-      lsDel(LS.session); lsDel(LS.phone); lsDel(LS.folders);
+      lsDel(LS.session); lsDel(LS.phone); lsDel(LS.folders); lsDel(LS.index);
       phoneNumber = ""; phoneCodeHash = "";
       $("phone").value = "";
       $("code").value = ""; $("password").value = ""; $("searchInput").value = "";
@@ -1848,122 +1876,326 @@ function itemFromMessage(msg){
   return base;
 }
 
-async function fetchBatch(){
-  var params = { limit: 50 };
+/* ---------- সব ফাইল লোড (Saved Messages-এর পুরো ইতিহাস) ----------
+   আগে মাত্র প্রথম ~৫০টা আসত, বাকিগুলো বাটন চেপে আনতে হতো। এখন
+   লগইনের পর নিজে নিজেই ১০০টা করে পেজ ধরে একদম শেষ পর্যন্ত লোড হয়।
+   ব্যাচ এলেই তালিকা ধাপে ধাপে সাজে (প্রগ্রেসসহ), তাই লোড চলার
+   সময়ও গ্যালারি/ফাইল/খোঁজা ব্যবহার করা যায়। আগের তালিকা থাকলে
+   সেটা মুছে ফেলা হয় না — নতুন ব্যাচ তার সঙ্গে মিশে যায়, শেষে
+   যেগুলো আর নেই (অন্য জায়গা থেকে মোছা) সেগুলো সরে যায়। */
+function sleepMs(ms){
+  return new Promise(function(resolve){ setTimeout(resolve, ms); });
+}
+function floodWaitSeconds(e){
+  if(e && Number(e.seconds) > 0) return Number(e.seconds);
+  var m = String((e && (e.errorMessage || e.message)) || "").match(/FLOOD_WAIT_(\d+)/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function isTransientError(e){
+  var m = String((e && (e.errorMessage || e.message)) || e || "");
+  return /network|fetch|websocket|closed|timeout|TIMEOUT|CONNECTION|disconnected|FLOOD/i.test(m);
+}
+function updateLoadProgress(waitText){
+  var box = $("loadProgress");
+  if(!box) return;
+  if(!loading && !waitText){ box.hidden = true; return; }
+  box.hidden = false;
+  $("loadProgressText").textContent = waitText ||
+    ("সব ফাইল লোড হচ্ছে… " + bn(items.length) + "টি ফাইল" +
+     (totalMessages > 0
+       ? " (মোট " + bn(scannedMessages) + " / " + bn(totalMessages) + "টা মেসেজ দেখা হয়েছে)"
+       : ""));
+  var pct = totalMessages > 0
+    ? Math.min(100, Math.round(scannedMessages / totalMessages * 100)) : 0;
+  $("loadProgressBar").style.width = pct + "%";
+}
+function scheduleProgressRender(){
+  updateLoadProgress();
+  var now = Date.now(), wait = 800 - (now - lastProgressRenderAt);
+  if(wait <= 0){ doProgressRender(); return; }
+  if(progressRenderTimer) return;
+  progressRenderTimer = setTimeout(function(){
+    progressRenderTimer = null; doProgressRender();
+  }, wait);
+}
+function doProgressRender(){
+  if(!loading) return; /* শেষ হলে এমনিতেই পুরো তালিকা সাজবে */
+  /* বাছাই/মেনু/ভিউয়ার খোলা থাকলে মাঝপথে পর্দা বদলাই না — প্রগ্রেসই যথেষ্ট */
+  if(selectMode || (typeof viewer !== "undefined" && viewer.open) ||
+     $("modalBack").classList.contains("show")){
+    if(!progressRenderTimer){
+      progressRenderTimer = setTimeout(function(){
+        progressRenderTimer = null; doProgressRender();
+      }, 1000);
+    }
+    return;
+  }
+  lastProgressRenderAt = Date.now();
+  if($("panelFiles").hidden){ /* মেনুতে থাকলে শুধু হিসাবটা হালনাগাদ */
+    if(!$("panelMenu").hidden) renderMenu();
+    return;
+  }
+  var y = window.scrollY;
+  renderList();
+  if(Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+}
+function pruneStaleItems(){
+  if(!loadSeen || !loadPreExisting) return;
+  var before = items.length;
+  items = items.filter(function(it){
+    return loadSeen[it.id] || !loadPreExisting[it.id];
+  });
+  if(items.length !== before){
+    itemById = {};
+    items.forEach(function(it){ itemById[it.id] = it; });
+    Object.keys(selected).forEach(function(id){
+      if(!itemById[id]) delete selected[id];
+    });
+  }
+  loadSeen = null; loadPreExisting = null;
+}
+async function fetchBatch(gen){
+  var params = { limit: PAGE_SIZE };
   if(offsetId) params.offsetId = offsetId;
-  if(searchMode) params.search = $("searchInput").value.trim();
-  var msgs = await client.getMessages("me", params);
+  var msgs = null, attempt = 0, floodWaited = 0;
+  while(true){
+    try{ msgs = await client.getMessages("me", params); break; }
+    catch(e){
+      if(gen !== loadGen) throw e;
+      var fw = floodWaitSeconds(e);
+      if(fw > 0){
+        /* টেলিগ্রাম অপেক্ষা করতে বললে ততক্ষণ থেমে আবার চেষ্টা —
+           মোট ১০ মিনিটের বেশি হলে থামি, বাকিটা বাটন চেপে আনা যাবে। */
+        if(floodWaited + fw > 600) throw e;
+        floodWaited += fw;
+        for(var s = fw + 1; s > 0; s--){
+          if(gen !== loadGen) throw e;
+          updateLoadProgress("টেলিগ্রাম একটু অপেক্ষা করতে বলছে… " + bn(s) +
+            " সেকেন্ড পর আবার লোড হবে (" + bn(items.length) + "টি ফাইল লোড হয়েছে)");
+          await sleepMs(1000);
+        }
+        continue;
+      }
+      attempt++;
+      if(attempt <= 4 && isTransientError(e)){
+        updateLoadProgress("নেটে সমস্যা হচ্ছে, আবার চেষ্টা করছি… (" +
+          bn(items.length) + "টি ফাইল লোড হয়েছে)");
+        await sleepMs(Math.min(8000, 1000 * Math.pow(2, attempt - 1)));
+        if(gen !== loadGen) throw e;
+        continue;
+      }
+      throw e;
+    }
+  }
+  if(gen !== loadGen) return 0;
+  if(msgs && msgs.total != null && Number(msgs.total) > 0)
+    totalMessages = Number(msgs.total);
   if(!msgs || !msgs.length){ exhausted = true; return 0; }
-  offsetId = msgs[msgs.length - 1].id;
-  if(msgs.length < 50) exhausted = true;
+  scannedMessages += msgs.length;
+  var lastId = msgs[msgs.length - 1].id;
+  if(lastId === offsetId){ exhausted = true; return 0; } /* আর এগোচ্ছে না */
+  offsetId = lastId;
+  if(msgs.length < PAGE_SIZE) exhausted = true;
   var added = 0;
   msgs.forEach(function(m){
     var it = itemFromMessage(m);
-    if(it){
-      registerFolder(it.folder);
-      if(searchMode && searchIds) searchIds[it.id] = true;
-      if(!items.some(function(x){ return x.id === it.id; })){ items.push(it); added++; }
+    if(!it) return;
+    registerFolder(it.folder);
+    if(loadSeen) loadSeen[it.id] = true;
+    var existing = itemById[it.id];
+    if(existing){
+      /* একই ফাইল আবার এলে ডুপ্লিকেট নয় — আগেরটাই হালনাগাদ হয়,
+         থাম্বনেইল/খোলা ছবি থেকে যায় বলে পর্দা ঝাপসা হয় না। */
+      var thumbUrl = existing.thumbUrl, fullUrl = existing.fullUrl;
+      Object.assign(existing, it);
+      existing.thumbUrl = thumbUrl || it.thumbUrl;
+      existing.fullUrl = fullUrl || it.fullUrl;
+      existing.cached = false;
+    }else{
+      items.push(it); itemById[it.id] = it; added++;
     }
   });
-  saveSearchIndex();
   return added;
 }
-
-async function refreshList(){
-  if(!client || loading) return;
-  loading = true;
-  $("refreshBtn").disabled = true;
-  showErr($("listErr"), "");
-  if(searchMode){ searchIds = {}; }
-  else { items = []; searchIds = null; }
-  offsetId = 0; exhausted = false; selected = {};
-  thumbFailed.clear(); /* আবার লোড চাপলে ব্যর্থ থাম্বনেইলও আরেকবার চেষ্টা হবে */
-  renderList("লোড হচ্ছে…");
-  try{
-    var batches = 0;
-    while((searchMode ? Object.keys(searchIds || {}).length : items.length) < 20 &&
-          !exhausted && batches < 4){
-      await fetchBatch(); batches++;
-    }
-    saveSession();
-  }catch(e){
-    showErr($("listErr"), friendlyError(e));
-  }finally{
-    loading = false; $("refreshBtn").disabled = false;
-    lastRefreshAt = Date.now();
-    renderList();
-    if(uploadAnyDone && !uploadsBusy()) maybeFinishUploads();
-  }
-}
-
-/* ফোল্ডারের নাম বদল/মোছার আগে সব ফাইল লোড করে নিই, নাহলে পুরনো
-   ফাইলগুলো পুরনো ফোল্ডারেই থেকে যেত। */
-async function ensureAllLoaded(onProgress){
-  if(searchMode){
-    searchMode = false; localSearch = false; searchIds = null;
-    $("searchInput").value = ""; syncSearchClear();
-    items = []; offsetId = 0; exhausted = false; selected = {};
-  }
+async function loadAllPages(gen){
   var batches = 0;
-  while(!exhausted && batches < 80){
-    await fetchBatch(); batches++;
-    if(onProgress) onProgress(items.length);
+  while(!exhausted){
+    if(gen !== loadGen) return false;
+    await fetchBatch(gen);
+    if(gen !== loadGen) return false;
+    batches++;
+    updateLoadProgress();
+    loadCallbacks.slice().forEach(function(cb){
+      try{ cb(items.length); }catch(e){}
+    });
+    scheduleProgressRender();
+    if(batches % 10 === 0) saveSearchIndex(); /* মাঝপথে বন্ধ হলেও ক্যাশ থাকবে */
+    await sleepMs(0); /* স্ক্রল/টাইপ যেন আটকে না যায় */
   }
+  return true;
+}
+function runLoad(resume, onProgress){
+  if(!client) return Promise.resolve(false);
+  if(resume && exhausted) return Promise.resolve(true);
+  if(currentLoad){ /* চলমান লোডেই যোগ দিই, দুটো লোড একসঙ্গে নয় */
+    if(onProgress) loadCallbacks.push(onProgress);
+    return currentLoad;
+  }
+  if(onProgress) loadCallbacks.push(onProgress);
+  var gen = ++loadGen;
+  currentLoad = (async function(){
+    loading = true; loadError = null;
+    $("refreshBtn").disabled = true;
+    showErr($("listErr"), "");
+    if(!resume){
+      offsetId = 0; exhausted = false;
+      scannedMessages = 0; totalMessages = 0;
+      loadSeen = {}; loadPreExisting = {};
+      items.forEach(function(it){ loadPreExisting[it.id] = true; });
+      thumbFailed.clear(); /* ব্যর্থ থাম্বনেইল আরেকবার চেষ্টা হবে */
+    }else if(!loadSeen){
+      loadSeen = {}; loadPreExisting = {};
+      items.forEach(function(it){ loadPreExisting[it.id] = true; });
+    }
+    updateLoadProgress();
+    if(!items.length) renderList("লোড হচ্ছে…");
+    var ok = false, err = null;
+    try{
+      ok = await loadAllPages(gen);
+      if(ok && gen === loadGen) pruneStaleItems();
+    }catch(e){ err = e; }
+    if(gen !== loadGen) return false; /* লগআউট/নতুন লোড এসে গেছে */
+    loading = false; currentLoad = null; loadCallbacks = [];
+    loadError = err;
+    $("refreshBtn").disabled = false;
+    lastRefreshAt = Date.now();
+    updateLoadProgress();
+    saveSearchIndex(); saveSession();
+    if((navView === "duplicates" || navView === "searchopt") &&
+       !$("panelSub").hidden) renderSub(navView);
+    renderList();
+    if(err && client){
+      showErr($("listErr"), friendlyError(err) +
+        (items.length
+          ? " এখন পর্যন্ত লোড হওয়া " + bn(items.length) +
+            "টি ফাইল দেখাচ্ছে — বাকিগুলোর জন্য নিচের “বাকি ফাইল লোড করো” বাটন চাপো।"
+          : ""));
+    }
+    if(uploadAnyDone && !uploadsBusy()) maybeFinishUploads();
+    else if(refreshQueued){ refreshQueued = false; refreshList(); }
+    return ok;
+  })();
+  return currentLoad;
+}
+function refreshList(){
+  if(!client) return Promise.resolve(false);
+  if(currentLoad){ refreshQueued = true; return currentLoad; }
+  return runLoad(false);
+}
+function resumeLoadIfNeeded(){
+  if(client && !loading && !exhausted) runLoad(offsetId > 0 && !!loadSeen);
+}
+/* ফোল্ডারের নাম বদল/মোছার আগে সব ফাইল লোড করে নিই, নাহলে পুরনো
+   ফাইলগুলো পুরনো ফোল্ডারেই থেকে যেত। চলমান লোড থাকলে সেটারই
+   শেষ হওয়া পর্যন্ত অপেক্ষা করি। */
+async function ensureAllLoaded(onProgress){
+  if(exhausted) return true;
+  var ok = await runLoad(offsetId > 0 && !!loadSeen, onProgress);
+  if(!ok && loadError) throw loadError;
   return exhausted;
+}
+/* ক্যাশ থেকে আসা ফাইলের আসল মেসেজটা তখনো আসেনি — খুলতে/নামাতে
+   গেলে শুধু ওই একটা মেসেজ আলাদা করে এনে নিই। */
+async function ensureItemMsg(it){
+  if(it.msg) return true;
+  if(!client) return false;
+  try{
+    var msgs = await client.getMessages("me", { ids: [it.id] });
+    var fresh = msgs && msgs[0] ? itemFromMessage(msgs[0]) : null;
+    if(fresh){
+      var thumbUrl = it.thumbUrl, fullUrl = it.fullUrl;
+      Object.assign(it, fresh);
+      it.thumbUrl = thumbUrl || fresh.thumbUrl;
+      it.fullUrl = fullUrl || fresh.fullUrl;
+      it.cached = false;
+      registerFolder(it.folder);
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+/* আগেরবারের তালিকা (এই ব্রাউজারের ক্যাশ) সঙ্গে সঙ্গে দেখাই;
+   পেছনে পুরো লোড চলতে থাকে আর ব্যাচ এলেই আসল তথ্য বসে যায়। */
+function hydrateCachedItems(){
+  if(items.length || !settings.searchIndex) return;
+  var idx = readSearchIndex();
+  if(!idx || !idx.entries.length) return;
+  idx.entries.forEach(function(e){
+    if(!e || !e.id || itemById[e.id]) return;
+    var it = { msg:null, id:e.id, name:e.name || "ফাইল",
+      originalName:e.originalName || e.name || "ফাইল",
+      displayName:e.displayName || "", folder:e.folder || "",
+      fav:!!e.fav, captionClean:"", size:e.size || 0, date:e.date || 0,
+      type:e.type || "file", mime:e.mime || "", audio:!!e.audio,
+      duration:e.duration || 0,
+      thumbUrl:thumbCache.get(e.id) || null,
+      fullUrl:fullCache.get(e.id) || null,
+      hasThumb:false, thumbSizes:[], isDocument:true, cached:true };
+    items.push(it); itemById[it.id] = it;
+    registerFolder(it.folder);
+  });
+}
+function clearSearchState(){
+  searchMode = false; localSearch = false; searchIds = null;
+  $("searchInput").value = ""; syncSearchClear();
 }
 
 $("refreshBtn").addEventListener("click", function(){
-  searchMode = false; localSearch = false; searchIds = null;
-  $("searchInput").value = ""; syncSearchClear(); refreshList();
+  clearSearchState(); refreshList();
 });
-$("loadMoreBtn").addEventListener("click", async function(){
-  if(loading) return; loading = true; this.disabled = true; this.textContent = "লোড হচ্ছে…";
-  try{
-    var before = items.length, guard = 0;
-    while(items.length === before && !exhausted && guard < 4){ await fetchBatch(); guard++; }
-  }catch(e){ showErr($("listErr"), friendlyError(e)); }
-  finally{
-    loading = false; this.disabled = false; this.textContent = "আরো পুরনো ফাইল দেখাও";
-    renderList();
+$("loadMoreBtn").addEventListener("click", function(){
+  if(this.dataset.mode === "show"){
+    renderLimit += RENDER_STEP; renderList(); return;
   }
+  if(loading || !client) return;
+  runLoad(offsetId > 0 && !!loadSeen); /* থেমে যাওয়া লোড বাকিটা আনে */
 });
+/* নিচে স্ক্রল করে বাটনের কাছে এলেই পরের অংশ নিজে নিজে দেখা যায় —
+   হাজার ফাইল থাকলেও একসঙ্গে সব কার্ড বানিয়ে ফোন আটকে যায় না। */
+if(window.IntersectionObserver){
+  var moreObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var btn = $("loadMoreBtn");
+      if(entry.isIntersecting && !btn.hidden && btn.dataset.mode === "show"){
+        renderLimit += RENDER_STEP; renderList();
+      }
+    });
+  }, { rootMargin: "900px 0px" });
+  moreObserver.observe($("loadMoreBtn"));
+}
 
 function queryMatches(it, q){
   q = q.toLowerCase();
   return it.name.toLowerCase().indexOf(q) >= 0 ||
          (it.folder || "").toLowerCase().indexOf(q) >= 0;
 }
-async function doSearch(){
+function doSearch(){
   if(navView === "menu" || navView === "guide" || SUB_VIEWS.indexOf(navView) >= 0){
     navView = "gallery"; viewMode = "gallery"; lsSet(LS.view, viewMode);
     syncViewSeg(); showPanel("files"); syncNav();
   }
   var q = $("searchInput").value.trim();
   if(!q){
-    searchMode = false; localSearch = false; searchIds = null;
-    await refreshList();
+    clearSearchState();
+    renderList();
+    resumeLoadIfNeeded();
     return;
   }
-  searchMode = true;
-  if(settings.searchIndex && items.length){
-    /* আগে লোড হওয়া ফাইল থেকে সঙ্গে সঙ্গে ফলাফল দেখাই;
-       ইনডেক্স বললে সব মিল লোড হয়েই আছে, সার্ভারে যাওয়ার দরকার নেই। */
-    localSearch = true; searchIds = null;
-    renderList();
-    var idx = readSearchIndex();
-    var idxMatches = idx ? idx.entries.filter(function(e){
-      return e.name.toLowerCase().indexOf(q.toLowerCase()) >= 0 ||
-             (e.folder || "").toLowerCase().indexOf(q.toLowerCase()) >= 0;
-    }) : [];
-    var loadedIds = {};
-    items.forEach(function(it){ loadedIds[it.id] = true; });
-    if(exhausted || (idxMatches.length &&
-        idxMatches.every(function(e){ return loadedIds[e.id]; }))){
-      return;
-    }
-  }
-  localSearch = false;
-  await refreshList();
+  /* খোঁজা হয় লোড হওয়া সব ফাইলের মধ্যে; লোড চলতে থাকলে ফলাফল
+     ব্যাচ আসার সঙ্গে সঙ্গে বাড়তে থাকে, শেষ হলে পুরো সেটেই খোঁজা হয়। */
+  searchMode = true; localSearch = true; searchIds = null;
+  renderList();
+  resumeLoadIfNeeded();
 }
 $("searchBtn").addEventListener("click", doSearch);
 $("searchInput").addEventListener("keydown", function(e){ if(e.key === "Enter") doSearch(); });
@@ -1974,10 +2206,7 @@ var searchTimer = null;
 $("searchInput").addEventListener("input", function(){
   syncSearchClear();
   if(searchTimer) clearTimeout(searchTimer);
-  searchTimer = setTimeout(function attempt(){
-    if(loading){ searchTimer = setTimeout(attempt, 600); return; }
-    doSearch();
-  }, 750);
+  searchTimer = setTimeout(function(){ doSearch(); }, 400);
 });
 $("searchClear").addEventListener("click", function(){
   $("searchInput").value = ""; syncSearchClear(); doSearch();
@@ -2156,6 +2385,8 @@ $("bulkBar").addEventListener("click", async function(e){
 
 /* ---------- caption label editing (move / favourite / rename) ---------- */
 async function updateItemMeta(it, changes){
+  if(!(await ensureItemMsg(it)))
+    throw new Error("ফাইলটা এখনো লোড হয়নি। একটু পরে আবার চেষ্টা করো।");
   var folder = changes.folder != null ? changes.folder : it.folder;
   var fav = changes.fav != null ? changes.fav : it.fav;
   var displayName = changes.displayName != null ? changes.displayName : it.displayName;
@@ -2212,6 +2443,7 @@ function deleteItemsDialog(list, after){
       var gone = {};
       ids.forEach(function(id){ gone[id] = true; });
       items = items.filter(function(it){ return !gone[it.id]; });
+      ids.forEach(function(id){ delete itemById[id]; delete selected[id]; });
       ids.forEach(function(id){
         if(thumbCache.has(id)){ URL.revokeObjectURL(thumbCache.get(id)); thumbCache.delete(id); }
         if(fullCache.has(id)){ URL.revokeObjectURL(fullCache.get(id)); fullCache.delete(id); }
@@ -2230,7 +2462,7 @@ function openFolder(path){ /* "" = মূল, "A/B" = গভীরের ফো�
   if(currentFilter === "fav"){ currentFilter = "all"; syncChips(); }
   if(viewMode === "gallery"){ viewMode = "grid"; lsSet(LS.view, viewMode); syncViewSeg(); }
   syncNav();
-  if(searchMode){ searchMode = false; $("searchInput").value = ""; refreshList(); return; }
+  if(searchMode){ clearSearchState(); resumeLoadIfNeeded(); }
   renderList();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2430,10 +2662,7 @@ function recentFirst(list){
 function baseVisible(){
   var q = searchMode ? $("searchInput").value.trim() : "";
   return items.filter(function(it){
-    if(searchMode && q){
-      if(localSearch){ if(!queryMatches(it, q)) return false; }
-      else if(searchIds && !searchIds[it.id]) return false;
-    }
+    if(searchMode && q && !queryMatches(it, q)) return false;
     if(!searchMode && navView === "drive" && it.folder !== viewFolder) return false;
     if(navView === "starred" || currentFilter === "fav") return it.fav &&
       (currentFilter === "fav" || currentFilter === "all" || it.type === currentFilter);
@@ -2504,27 +2733,30 @@ function renderFolders(){
   var parent = navView === "folders" ? "" : viewFolder;
   $("folderHead").textContent = navView === "folders" ? "সব ফোল্ডার"
     : parent ? "“" + folderLeaf(parent) + "”-এর ভেতরের ফোল্ডার" : "ফোল্ডার";
+  /* হাজার ফাইল থাকলেও একবার ঘুরেই সব ফোল্ডারের হিসাব — ফোল্ডার
+     ধরে ধরে পুরো তালিকা ঘাঁটলে ফোন আটকে যেত। */
+  var direct = {}, subtree = {}, newest = {}, totalSize = {};
+  items.forEach(function(it){
+    direct[it.folder || ""] = (direct[it.folder || ""] || 0) + 1;
+    if(!it.folder) return;
+    var parts = it.folder.split("/"), cur = "";
+    parts.forEach(function(part){
+      cur = folderJoin(cur, part);
+      subtree[cur] = (subtree[cur] || 0) + 1;
+      if(it.date > (newest[cur] || 0)) newest[cur] = it.date;
+      totalSize[cur] = (totalSize[cur] || 0) + (it.size || 0);
+    });
+  });
   /* ফোল্ডারও ফাইলের মতোই সাজে: নাম / তারিখ (ভেতরের সবচেয়ে নতুন ফাইল) /
      আকার (ভেতরের সব ফাইলের মোট) */
-  function folderKey(path){
-    var newest = 0, totalSize = 0;
-    items.forEach(function(it){
-      if(isInSubtree(it.folder, path)){
-        if(it.date > newest) newest = it.date;
-        totalSize += it.size || 0;
-      }
-    });
-    return { date:newest, size:totalSize };
-  }
   var children = childFolders().sort(function(a, b){
     var byName = folderLeaf(a).localeCompare(folderLeaf(b), "bn");
     if(sortMode === "namedesc") return -byName;
     if(sortMode === "name") return byName;
-    var ka = folderKey(a), kb = folderKey(b);
-    if(sortMode === "new") return kb.date - ka.date || byName;
-    if(sortMode === "old") return ka.date - kb.date || byName;
-    if(sortMode === "big") return kb.size - ka.size || byName;
-    if(sortMode === "small") return ka.size - kb.size || byName;
+    if(sortMode === "new") return (newest[b] || 0) - (newest[a] || 0) || byName;
+    if(sortMode === "old") return (newest[a] || 0) - (newest[b] || 0) || byName;
+    if(sortMode === "big") return (totalSize[b] || 0) - (totalSize[a] || 0) || byName;
+    if(sortMode === "small") return (totalSize[a] || 0) - (totalSize[b] || 0) || byName;
     return byName;
   });
   if(!children.length){
@@ -2535,9 +2767,8 @@ function renderFolders(){
     return;
   }
   children.forEach(function(path){
-    var direct = folderCount(path);
     var subCount = folders.filter(function(f){ return folderParent(f) === path; }).length;
-    var count = direct + subCount;
+    var count = (direct[path] || 0) + subCount;
     var row = el("div", "frow");
     row.setAttribute("role", "button"); row.tabIndex = 0;
     row.setAttribute("aria-label", folderLeaf(path) + " ফোল্ডার খোলো");
@@ -2549,7 +2780,7 @@ function renderFolders(){
     var main = el("span", "frow-main");
     main.appendChild(el("span", "frow-name", folderLeaf(path)));
     main.appendChild(el("span", "frow-count",
-      bn(count) + "টা আইটেম" + (exhausted ? "" : " (লোড হওয়া)")));
+      bn(count) + "টা আইটেম" + (exhausted ? "" : loading ? " (লোড হচ্ছে…)" : " (লোড হওয়া)")));
     row.appendChild(main);
     var menuBtn = el("button", "row-menu", "⋮"); menuBtn.type = "button";
     menuBtn.setAttribute("aria-label", folderLeaf(path) + " ফোল্ডার — আরো কাজ");
@@ -2599,7 +2830,7 @@ function renderSummary(){
     side.appendChild(storageBarEl(b));
     side.appendChild(el("div", null,
       bn(b.count) + "টা ফাইল • " + fmtSize(b.total) +
-      (exhausted ? "" : " (লোড হওয়া)")));
+      (exhausted ? "" : loading ? " (লোড হচ্ছে…)" : " (লোড হওয়া)")));
   }
   box.hidden = navView !== "storage";
   if(box.hidden) return;
@@ -2608,7 +2839,7 @@ function renderSummary(){
   head.appendChild(el("b", null, (searchMode ? "খুঁজে পাওয়া " : "মোট ") +
     bn(b.count) + "টা ফাইল • " + fmtSize(b.total)));
   head.appendChild(document.createTextNode(
-    (exhausted ? "" : " — আরো পুরনো ফাইল থাকতে পারে, সব দেখতে নিচের বাটন চাপো")));
+    (exhausted ? "" : loading ? " — সব ফাইল লোড হচ্ছে…" : " — আরো পুরনো ফাইল থাকতে পারে, নিচের বাটনে বাকিটা আনো")));
   box.appendChild(head);
   box.appendChild(storageBarEl(b));
   var legend = el("div", "legend");
@@ -2668,7 +2899,8 @@ function renderMenu(){
   var b = storageBreakdown(items);
   var head = el("div");
   head.appendChild(el("b", null, "মোট " + bn(b.count) + "টা ফাইল • " + fmtSize(b.total)));
-  head.appendChild(document.createTextNode(exhausted ? "" : " (লোড হওয়া)"));
+  head.appendChild(document.createTextNode(
+    exhausted ? "" : loading ? " (লোড হচ্ছে…)" : " (লোড হওয়া)"));
   box.appendChild(head);
   box.appendChild(storageBarEl(b));
   var legend = el("div", "legend");
@@ -2740,6 +2972,11 @@ function renderBreadcrumb(loadingText){
                  gallery:"গ্যালারি", storage:"ডেটা ও স্টোরেজ" };
   crumb(titles[navView] || "আমার ড্রাইভ", null, true);
 }
+function renderSignature(){
+  return [navView, viewFolder, currentFilter, viewMode, sortMode,
+          settings.autoAlbum ? "1" : "0",
+          searchMode ? $("searchInput").value.trim() : ""].join("|");
+}
 function renderList(loadingText){
   document.body.setAttribute("data-view", navView);
   $("resultCount").classList.toggle("loading", !!loadingText);
@@ -2750,7 +2987,13 @@ function renderList(loadingText){
   updateUploadHint();
   syncSortRow();
   renderBreadcrumb(loadingText);
-  var visible = visibleItems();
+  /* পর্দা/খোঁজা বদলালে আবার প্রথম অংশ থেকে; একই পর্দায় ব্যাচ এলে
+     যতটা খোলা ছিল ততটাই থাকে। DOM-এ একবারে সীমিত কার্ড থাকে,
+     কিন্তু হিসাব/খোঁজা/ফোল্ডার সবসময় পুরো সেটের উপরেই হয়। */
+  var sig = renderSignature();
+  if(sig !== lastRenderSig){ lastRenderSig = sig; renderLimit = RENDER_STEP; }
+  var visibleAll = visibleItems();
+  var visible = visibleAll.slice(0, renderLimit);
   var q = searchMode ? $("searchInput").value.trim() : "";
   var showFolders = !searchMode && (navView === "folders" || navView === "drive");
   $("folderSection").hidden = !showFolders;
@@ -2768,23 +3011,32 @@ function renderList(loadingText){
     $("resultCount").textContent = "মোট " + bn(folders.length) +
       "টা ফোল্ডার। ফোল্ডারে চাপ দিলে ভেতরে ঢুকবে, ভেতরেও ফোল্ডার বানানো যায়।";
   }else if(q){
-    $("resultCount").textContent = "“" + q + "” " + where + " " + bn(visible.length) +
-      "টা পাওয়া গেছে। সব ফাইল দেখতে “আবার লোড” চাপো।";
+    $("resultCount").textContent = "“" + q + "” " + where + " " + bn(visibleAll.length) +
+      "টা পাওয়া গেছে।" +
+      (exhausted ? " সব ফাইল দেখতে খোঁজা মুছে দাও।"
+                 : " সব ফাইল লোড হচ্ছে, ফলাফল আরো বাড়তে পারে।");
   }else if(navView === "storage"){
-    $("resultCount").textContent = "সবচেয়ে বড় " + bn(visible.length) + "টা ফাইল" +
-      (exhausted ? " — এটাই সব।" : " (লোড হওয়াগুলোর মধ্যে) — পুরো হিসাবের জন্য উপরে “সব ফাইল লোড” চাপো।");
+    $("resultCount").textContent = "সবচেয়ে বড় " + bn(visibleAll.length) + "টা ফাইল" +
+      (exhausted ? " — এটাই সব।"
+                 : loading ? " (সব ফাইল লোড হচ্ছে…)"
+                           : " (লোড হওয়াগুলোর মধ্যে) — পুরো হিসাবের জন্য উপরে “সব ফাইল লোড” চাপো।");
   }else{
-    $("resultCount").textContent = where + " " + bn(visible.length) + "টা" +
+    $("resultCount").textContent = where + " " + bn(visibleAll.length) + "টা" +
       (viewMode === "gallery" ? " ছবি/ভিডিও" : " ফাইল") + " দেখাচ্ছে" +
       (currentFilter !== "all" && navView !== "starred" ? " এই ভাগে" : "") +
-      (exhausted ? " — এটাই সব।" : " — আরো পুরনো থাকতে পারে।");
+      (exhausted ? " — এটাই সব।"
+                 : loading ? " — সব ফাইল লোড হচ্ছে…" : " — আরো পুরনো থাকতে পারে।");
   }
-  var showEmpty = !visible.length && !loadingText && navView !== "folders" &&
+  var showEmpty = !visibleAll.length && !loadingText && navView !== "folders" &&
     !(navView === "drive" && !searchMode && childFolders().length);
   $("emptyState").hidden = !showEmpty;
   if(showEmpty){
-    $("emptyText").textContent = q
-      ? "“" + q + "” নামে কিছু পাওয়া যায়নি। নামটা ঠিক লিখেছো কিনা দেখো, বা “আবার লোড” চেপে সব ফাইল দেখো।"
+    $("emptyText").textContent = loading && !q
+      ? "সব ফাইল লোড হচ্ছে… একটু অপেক্ষা করো, ফাইল এলেই এখানে দেখা যাবে।"
+      : q
+      ? "“" + q + "” নামে কিছু পাওয়া যায়নি।" +
+        (exhausted ? " নামটা ঠিক লিখেছো কিনা দেখো।"
+                   : " সব ফাইল লোড হচ্ছে, একটু পরে আবার দেখো।")
       : navView === "recent"
         ? "এখনো কোনো ফাইল নেই। নিচের আপলোড বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।"
         : navView === "starred" || currentFilter === "fav"
@@ -2794,10 +3046,18 @@ function renderList(loadingText){
             : viewFolder
               ? "“" + folderPretty(viewFolder) + "” ফোল্ডারটা খালি। আপলোড বাটন থেকে আপলোড করলে ফাইল এই ফোল্ডারেই যাবে, বা অন্য ফাইলের ⋮ মেনু থেকে এখানে সরাও।"
               : currentFilter !== "all"
-                ? "এই ভাগে এখনো কিছু নেই। “আরো পুরনো ফাইল দেখাও” চাপলে আগেরগুলোও খুঁজে দেখবে।"
+                ? "এই ভাগে এখনো কিছু নেই।"
                 : "এখনো কোনো ফাইল নেই। নিচের আপলোড বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।";
   }
-  $("loadMoreBtn").hidden = exhausted || !!loadingText || !client || navView === "folders";
+  var moreToShow = visibleAll.length > visible.length;
+  var needResume = !exhausted && !loading && !!client;
+  var moreBtn = $("loadMoreBtn");
+  moreBtn.hidden = !(moreToShow || needResume) || !client || navView === "folders";
+  moreBtn.disabled = false;
+  moreBtn.dataset.mode = moreToShow ? "show" : "load";
+  moreBtn.textContent = moreToShow
+    ? "আরো দেখাও (বাকি " + bn(visibleAll.length - visible.length) + "টা)"
+    : "বাকি ফাইল লোড করো";
 
   var grid = $("fileGrid"), gal = $("galleryArea");
   if(thumbObserver) thumbObserver.disconnect(); /* পুরনো কার্ডগুলো আর দেখার দরকার নেই */
@@ -2827,6 +3087,7 @@ function renderList(loadingText){
 }
 
 function shouldLoadThumb(it){
+  if(it.cached || !it.msg) return false; /* ক্যাশের ফাইল: আসল ব্যাচ এলেই ছবি আসবে */
   if(thumbCache.has(it.id)) return false;
   var failedAt = thumbFailed.get(it.id);
   if(failedAt && Date.now() - failedAt < 60000) return false;
@@ -2857,8 +3118,7 @@ function thumbContent(it, thumbEl, gallery){
   }else{
     thumbEl.appendChild(el("span", gallery ? "gicon" : "icon", typeIcon(it)));
     if(shouldLoadThumb(it)){
-      /* আইকনটা শুধু ছবি আসার আগের মুহূর্তের জন্য, ঘূর্ণি দেখে বোঝা যাবে আসছে */
-      thumbEl.classList.add("is-loading-thumb");
+      /* ঘূর্ণি শুধু পর্দার কাছে এলেই — হাজার কার্ডে একসঙ্গে ঘূর্ণি নয় */
       queueThumb(it, thumbEl, gallery);
     }else{
       thumbEl.classList.remove("is-loading-thumb");
@@ -3006,11 +3266,15 @@ function renderGallery(container, visible){
       return b.date - a.date || b.id - a.id;
     });
   }
+  var albumCounts = {};
+  if(settings.autoAlbum) ordered.forEach(function(x){
+    var k = x.folder || ""; albumCounts[k] = (albumCounts[k] || 0) + 1;
+  });
   var lastLabel = null, grid = null;
   ordered.forEach(function(it, idx){
     var label = settings.autoAlbum
       ? (it.folder ? folderPretty(it.folder) : "ফোল্ডার ছাড়া") +
-        " • " + bn(ordered.filter(function(x){ return (x.folder || "") === (it.folder || ""); }).length) + "টা"
+        " • " + bn(albumCounts[it.folder || ""] || 0) + "টা"
       : dayLabel(it.date);
     if(label !== lastLabel){
       lastLabel = label;
@@ -3165,7 +3429,8 @@ function cacheThumb(it, url){
     var firstUrl = thumbCache.get(firstId);
     thumbCache.delete(firstId);
     if(fullCache.get(firstId) !== firstUrl) URL.revokeObjectURL(firstUrl);
-    items.forEach(function(x){ if(x.id === firstId && x.thumbUrl === firstUrl) x.thumbUrl = null; });
+    var evicted = itemById[firstId];
+    if(evicted && evicted.thumbUrl === firstUrl) evicted.thumbUrl = null;
   }
 }
 function preserveThumbOverlays(elm, fn){
@@ -3196,6 +3461,7 @@ function ensureThumbObserver(){
     entries.forEach(function(entry){
       if(!entry.isIntersecting) return;
       thumbObserver.unobserve(entry.target);
+      entry.target.classList.add("is-loading-thumb");
       var job = thumbPending.get(Number(entry.target.getAttribute("data-thumb-id")));
       if(job) enqueueThumb(job, 0); /* পর্দায় দেখা যাচ্ছে — সবার আগে */
     });
@@ -3222,8 +3488,7 @@ function queueThumb(it, thumbEl, gallery){
   if(!client || thumbCache.has(it.id)) return;
   var job = thumbPending.get(it.id);
   if(!job){
-    job = { it:it, els:[], priority:2, seq:thumbSeq++,
-            queued:false, running:false, safetyTimer:null };
+    job = { it:it, els:[], priority:2, seq:thumbSeq++, queued:false, running:false };
     thumbPending.set(it.id, job);
   }
   job.it = it; /* সবচেয়ে নতুন message-টাই ব্যবহার করি */
@@ -3232,18 +3497,6 @@ function queueThumb(it, thumbEl, gallery){
   ensureThumbObserver();
   if(thumbObserver) thumbObserver.observe(thumbEl);
   else enqueueThumb(job, 1);
-  if(!job.safetyTimer){
-    /* IntersectionObserver কোনো কারণে না ডাকলে কার্ড যাতে আইকনেই আটকে না থাকে */
-    job.safetyTimer = setTimeout(function(){
-      job.safetyTimer = null;
-      var near = job.els.some(function(e){
-        if(!document.body.contains(e)) return false;
-        var r = e.getBoundingClientRect();
-        return r.bottom > -800 && r.top < window.innerHeight + 800;
-      });
-      if(near) enqueueThumb(job, 1);
-    }, 2500);
-  }
 }
 function pumpThumbs(){
   if(typeof uploadsBusy === "function" && uploadsBusy()) return; /* আপলোড চললে থাম্বনেইল অপেক্ষা করবে */
@@ -3267,7 +3520,6 @@ function pumpThumbs(){
         thumbFailed.set(job.it.id, Date.now());
         clearThumbLoading(job.it);
       }finally{
-        if(job.safetyTimer){ clearTimeout(job.safetyTimer); job.safetyTimer = null; }
         job.running = false;
         thumbRunning--;
         thumbPending.delete(job.it.id);
@@ -3423,6 +3675,8 @@ function makeCopyDialog(it){
 
 /* ---------- download / preview ---------- */
 async function downloadBuffer(it, onProgress){
+  if(!(await ensureItemMsg(it)))
+    throw new Error("ফাইলটা এখনো লোড হয়নি। একটু পরে আবার চেষ্টা করো।");
   var buf = await client.downloadMedia(it.msg, {
     progressCallback: function(received, total){
       if(onProgress && total) onProgress(Number(received) / Number(total));
@@ -4327,27 +4581,44 @@ function readSearchIndex(){
   }catch(e){ return null; }
 }
 function writeSearchIndex(entries){
-  var payload = { phone:indexPhone(), at:Date.now(), entries:entries.slice(0, 3000) };
-  try{ localStorage.setItem(LS.index, JSON.stringify(payload)); }
-  catch(e){
+  var list = entries.slice(0, 12000);
+  while(true){
     try{
-      payload.entries = payload.entries.slice(0, 1000);
-      localStorage.setItem(LS.index, JSON.stringify(payload));
-    }catch(e2){}
+      localStorage.setItem(LS.index, JSON.stringify(
+        { phone:indexPhone(), at:Date.now(), entries:list }));
+      return;
+    }catch(e){
+      if(list.length <= 500) return; /* জায়গা নেই — ক্যাশ ছাড়াই চলবে */
+      list = list.slice(0, Math.floor(list.length / 2));
+    }
   }
 }
 function saveSearchIndex(){
-  if(!settings.searchIndex || !items.length) return;
+  if(!settings.searchIndex) return;
+  if(!items.length){
+    if(exhausted) clearSearchIndex();
+    return;
+  }
   var byId = {};
   if(!exhausted){
+    /* লোড শেষ না হলে আগের ক্যাশের বাকি ফাইলও রেখে দিই, যাতে
+       পরেরবার খুললেই পুরো তালিকা সঙ্গে সঙ্গে দেখা যায়। */
     var old = readSearchIndex();
     if(old) old.entries.forEach(function(e){ byId[e.id] = e; });
   }
   items.forEach(function(it){
-    byId[it.id] = { id:it.id, name:it.name, folder:it.folder || "",
-                    size:it.size || 0, date:it.date, type:it.type, fav:!!it.fav };
+    var entry = { id:it.id, name:it.name, folder:it.folder || "",
+                  size:it.size || 0, date:it.date, type:it.type, fav:!!it.fav };
+    if(it.originalName && it.originalName !== it.name) entry.originalName = it.originalName;
+    if(it.displayName) entry.displayName = it.displayName;
+    if(it.mime) entry.mime = it.mime;
+    if(it.duration) entry.duration = it.duration;
+    if(it.audio) entry.audio = 1;
+    byId[it.id] = entry;
   });
-  writeSearchIndex(Object.keys(byId).map(function(k){ return byId[k]; }));
+  var entries = Object.keys(byId).map(function(k){ return byId[k]; });
+  entries.sort(function(a, b){ return (b.date || 0) - (a.date || 0); });
+  writeSearchIndex(entries);
 }
 function removeFromSearchIndex(ids){
   var idx = readSearchIndex();
@@ -4451,7 +4722,7 @@ function renderSyncPage(box){
                : "অটো অ্যালবাম বন্ধ — গ্যালারি তারিখ অনুযায়ী সাজবে।");
     }));
   card.appendChild(setRow("সার্চ ইনডেক্স",
-    "ফাইলের নামের তালিকা এই ব্রাউজারে রেখে খোঁজা দ্রুত করা হবে",
+    "ফাইলের তালিকা এই ব্রাউজারে থাকবে — খুললেই সঙ্গে সঙ্গে দেখাবে, খোঁজাও দ্রুত হবে",
     "searchIndex", function(on){
       if(on){ saveSearchIndex(); toast("সার্চ ইনডেক্স চালু হয়েছে।"); }
       else { clearSearchIndex(); toast("সার্চ ইনডেক্স বন্ধ — রাখা তালিকাটা মুছে গেছে।"); }
@@ -4481,7 +4752,7 @@ function renderSyncPage(box){
 function renderSearchOptPage(box){
   var card = el("div", "set-card");
   card.appendChild(setRow("সার্চ ইনডেক্স",
-    "চালু থাকলে খুঁজলেই লোড হওয়া ফাইল থেকে সঙ্গে সঙ্গে ফলাফল আসবে",
+    "চালু থাকলে অ্যাপ খুললেই আগের তালিকা দেখাবে আর খুঁজলেই সঙ্গে সঙ্গে ফলাফল আসবে",
     "searchIndex", function(on){
       if(on){ saveSearchIndex(); toast("সার্চ ইনডেক্স চালু হয়েছে।"); }
       else { clearSearchIndex(); toast("সার্চ ইনডেক্স বন্ধ — রাখা তালিকাটা মুছে গেছে।"); }
@@ -4842,6 +5113,11 @@ window.TGCloud = {
   thumbCandidates: thumbCandidates,
   sniffImageType: sniffImageType,
   duplicateGroups: duplicateGroups,
+  floodWaitSeconds: floodWaitSeconds,
+  getState: function(){
+    return { count:items.length, exhausted:exhausted, loading:loading,
+             scanned:scannedMessages, total:totalMessages };
+  },
   settings: settings
 };
 })();
