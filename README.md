@@ -14,7 +14,7 @@ Google Drive-এর মতো ইন্টারফেসে নিজের Tel
 ## চালু করা (মালিকের জন্য)
 
 1. https://my.telegram.org/apps থেকে নিজের `api_id` আর `api_hash` নাও।
-2. `index.html` ফাইলে `CONFIG = { apiId: 0, apiHash: "" }` লাইনটা খুঁজে নিজের মান বসাও।
+2. `config.js` ফাইলে `window.APP_CONFIG = { apiId: 0, apiHash: "" }` লাইনটায় নিজের মান বসাও।
 3. GitHub Pages চালু করো: Settings → Pages → Branch: `main`, Folder: `/ (root)`।
 
 ## সাবধানতা

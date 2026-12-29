@@ -422,6 +422,7 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
 @media (prefers-color-scheme: dark){.chip.active{color:var(--blue)}}
 .upload-box{border-color:var(--line);background:var(--card)}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -750,7 +751,7 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
    মনে রেখো: ওয়েব কোড সবাই দেখতে পারে, তাই এই চাবি লুকানো নয়;
    টেলিগ্রাম চাইলে এই api_id বন্ধ করে দিতে পারে।
    ================================================================ */
-var CONFIG = { apiId: 0, apiHash: "" };
+var CONFIG = window.APP_CONFIG || { apiId: 0, apiHash: "" };
 (function(){
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
