@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>MEHEDI'S Telegram Cloud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -427,18 +427,140 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
 .chip.active{background:var(--blue-soft);color:var(--blue-dark);border-color:transparent}
 @media (prefers-color-scheme: dark){.chip.active{color:var(--blue)}}
 .upload-box{border-color:var(--line);background:var(--card)}
+
+/* ===== clean home (gallery-first, dark) ===== */
+:root{
+  --bg:#121416; --card:#1a1e22; --ink:#f2f4f5; --muted:#a3adb3; --line:#2a2f34;
+  --blue:#35b6e9; --blue-dark:#35b6e9; --blue-soft:#1d343e; --green:#2fbf8a;
+  --amber-bg:#33290f; --amber-line:#8a6d1f; --amber-ink:#f0d48a;
+  --red:#f07070; --red-bg:#3a1d1d; --chip:#262c30; --shadow:0 8px 28px rgba(0,0,0,.45);
+  --gold:#f2bc2e;
+}
+body{background:var(--bg)}
+.sidebar{display:none!important}
+.layout{display:block}
+.wrap{max-width:1180px;padding-top:8px}
+body.logged-in .wrap{padding-bottom:124px}
+body.logged-in.bulk-open .wrap{padding-bottom:236px}
+body.logged-in .footer-note{display:none}
+.card{box-shadow:none;border-radius:20px}
+.btn{background:#22282d}
+.folder-card{background:#1d2226}
+.upload-box{background:var(--card)}
+.empty .icon{display:none}
+.empty{padding:64px 24px}
+#loadMoreBtn{border-radius:999px;background:transparent;color:var(--ink)}
+
+/* top row: circular upload + wide search pill, nothing else when logged in */
+.topbar{padding:14px 16px 10px;gap:14px;background:var(--bg)}
+#topUploadBtn{display:none;width:54px;height:54px;border-radius:50%;flex:none;
+  border:2.5px solid var(--blue);background:#1c2a30;color:#e6f2f6;
+  align-items:center;justify-content:center;padding:0}
+#topUploadBtn svg{width:25px;height:25px}
+body.logged-in #topUploadBtn{display:inline-flex}
+body.logged-in .brand,body.logged-in #guideTopBtn,body.logged-in .topbar .statusbar{display:none}
+.searchwrap{max-width:none;margin:0}
+.searchwrap input{min-height:56px;border-radius:999px;background:#2c3439;border:0;
+  padding-left:52px;padding-right:48px;color:var(--ink);font-size:17px}
+.searchwrap input::placeholder{color:#9fb0b8}
+.searchwrap input:focus{background:#333d43;outline:2px solid var(--blue)}
+.search-ic{left:18px;display:flex;color:#c7d2d8}
+.search-ic svg{width:22px;height:22px}
+#searchBtn{display:none}
+#searchClear{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.10);
+  color:var(--ink);font-size:17px;line-height:1;display:none;align-items:center;justify-content:center}
+#searchClear.show{display:inline-flex}
+@media(max-width:760px){
+  .topbar{flex-wrap:nowrap;padding:12px 14px 8px}
+  .searchwrap{order:0;flex:1}
+  body:not(.logged-in) .topbar{flex-wrap:wrap}
+}
+
+/* home = date headings + tight square grid, edge to edge */
+body.logged-in[data-view="gallery"] .wrap{max-width:1280px;padding-left:0;padding-right:0;padding-top:2px}
+body[data-view="gallery"] #viewTitle,body[data-view="gallery"] #chips,
+body[data-view="gallery"] .toolbar,body[data-view="gallery"] #folderSection,
+body[data-view="gallery"] #summary,body[data-view="gallery"] #uploadBox,
+body[data-view="gallery"] #resultCount{display:none!important}
+body[data-view="gallery"] #resultCount.loading{display:block!important;
+  padding:26px 20px;color:var(--muted);font-weight:600;margin:0}
+body[data-view="gallery"] #queue{padding:6px 14px 0}
+body[data-view="gallery"] #listErr{margin:12px 16px}
+.gal-head{font-size:17px;font-weight:500;margin:0;padding:20px 20px 10px;color:var(--ink)}
+.gal-grid{grid-template-columns:repeat(4,1fr);gap:2px}
+@media(min-width:640px){.gal-grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:900px){.gal-grid{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:1280px){.gal-grid{grid-template-columns:repeat(7,1fr)}}
+.gal-cell{border-radius:0;background:#1e2225}
+.gal-cell .gicon{font-size:30px;opacity:.45}
+.gal-cell .gfav{display:none}
+.vbadge{position:absolute;left:6px;top:6px;z-index:2;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:2px 9px;
+  font-size:12.5px;font-weight:600;line-height:1.5;pointer-events:none}
+.vbadge .tri{font-size:9px}
+
+/* floating upload pill */
+.fab{display:none}
+body.logged-in .fab{display:inline-flex;align-items:center;gap:10px;position:fixed;right:18px;z-index:56;
+  bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#2f4046;color:#eef5f7;border:0;border-radius:18px;
+  padding:15px 26px;font-weight:600;font-size:17px;min-height:58px;
+  box-shadow:0 6px 22px rgba(0,0,0,.5)}
+.fab svg{width:22px;height:22px}
+body.logged-in.bulk-open .fab,body[data-view="menu"] .fab,body[data-view="guide"] .fab{display:none}
+
+/* bottom nav: gallery / files / menu only */
+.bottomnav{display:none}
+body.logged-in .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;
+  background:#17191b;border-top:1px solid #23272b;justify-content:center;
+  padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bn-item{flex:1;max-width:190px;border:0;background:transparent;color:#8f979d;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:13px;font-weight:600;padding:6px 10px;border-radius:14px;min-height:52px}
+.bn-item svg{width:25px;height:25px}
+.bn-item.active{color:#fff;background:transparent}
+body.logged-in #bulkBar{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.logged-in #toast{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.logged-in.bulk-open #toast{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* menu tab */
+.menu-account{display:flex;align-items:center;gap:15px;padding:10px 4px 20px}
+.menu-avatar{width:58px;height:58px;border-radius:50%;background:var(--blue-soft);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:700;flex:none}
+.menu-account .mname{font-size:19px;font-weight:700;line-height:1.35;word-break:break-word}
+.menu-account .msub{color:var(--muted);font-size:14.5px;word-break:break-all}
+.menu-storage{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px;margin-bottom:18px}
+.menu-storage .storagebar{width:100%}
+.menu-list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.menu-item{display:flex;align-items:center;gap:15px;width:100%;text-align:left;border:0;
+  border-top:1px solid var(--line);background:transparent;color:var(--ink);
+  padding:16px 18px;font-weight:600;font-size:16.5px;min-height:58px}
+.menu-item:first-child{border-top:0}
+.menu-item:active{background:var(--chip)}
+.menu-item svg{width:24px;height:24px;color:var(--muted);flex:none}
+.menu-item .mlabel{flex:1;min-width:0}
+.menu-item .msub{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
+.menu-item .chev{color:var(--muted);font-size:20px;flex:none}
+.menu-item.danger{color:var(--red)}
+.menu-item.danger svg{color:var(--red)}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
 <header class="topbar">
+  <button id="topUploadBtn" type="button" aria-label="আপলোড">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5v-9m0 0L8 10.5M12 6.5l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 19.5h13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+  </button>
   <div class="brand">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .9-8.5A6 6 0 0 0 6.4 8.6 4.8 4.8 0 0 0 7 18.5Z" fill="#229ed9"/><path d="M12 15.5v-5m0 0-2 2m2-2 2 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>MEHEDI'S Telegram Cloud</span>
   </div>
   <div class="searchwrap" id="searchWrap" hidden>
-    <div class="searchrow"><span class="search-ic" aria-hidden="true">🔍</span>
-      <input type="search" id="searchInput" placeholder="ফাইলের নাম দিয়ে খুঁজো (সব ফোল্ডারে)…">
+    <div class="searchrow"><span class="search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.1"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+      <input type="search" id="searchInput" placeholder="খুঁজো…" aria-label="ফাইলের নাম দিয়ে খুঁজো">
+      <button id="searchClear" type="button" aria-label="খোঁজা মুছো">✕</button>
       <button class="btn primary" id="searchBtn">খুঁজো</button>
     </div>
   </div>
@@ -578,9 +700,52 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
       <div id="galleryArea" hidden></div>
       <div class="empty" id="emptyState" hidden>
         <span class="icon">🗂️</span>
-        <div id="emptyText">এখনো কোনো ফাইল নেই। + নতুন বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।</div>
+        <div id="emptyText">এখনো কোনো ফাইল নেই। নিচের আপলোড বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।</div>
       </div>
       <button class="btn center-btn" id="loadMoreBtn" hidden>আরো পুরনো ফাইল দেখাও</button>
+    </div>
+  </section>
+
+
+  <!-- ============ MENU TAB ============ -->
+  <section id="panelMenu" hidden>
+    <div class="menu-account">
+      <div class="menu-avatar" id="menuAvatar">?</div>
+      <div style="min-width:0">
+        <div class="mname" id="menuAccountName">টেলিগ্রাম অ্যাকাউন্ট</div>
+        <div class="msub" id="menuAccountSub">ফাইল থাকে তোমার Saved Messages-এ</div>
+      </div>
+    </div>
+    <div class="menu-storage" id="menuStorage"></div>
+    <div class="menu-list">
+      <button class="menu-item" data-nav="starred" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="mlabel">প্রিয়</span><span class="chev">›</span>
+      </button>
+      <button class="menu-item" data-nav="recent" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mlabel">সাম্প্রতিক</span><span class="chev">›</span>
+      </button>
+      <button class="menu-item" data-nav="folders" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="mlabel">ফোল্ডারসমূহ</span><span class="chev">›</span>
+      </button>
+      <button class="menu-item" data-nav="storage" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .9-8.5A6 6 0 0 0 6.4 8.6 4.8 4.8 0 0 0 7 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="mlabel">হিসাব<span class="msub">মোট আকার আর সবচেয়ে বড় ফাইল</span></span><span class="chev">›</span>
+      </button>
+      <button class="menu-item" id="menuRefreshBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mlabel">আবার লোড করো</span><span class="chev">›</span>
+      </button>
+      <button class="menu-item" data-nav="guide" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 18V6.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="mlabel">সহজ গাইড</span><span class="chev">›</span>
+      </button>
+      <button class="menu-item danger" id="menuLogoutBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h3.5A1.5 1.5 0 0 1 19 5.5v13A1.5 1.5 0 0 1 17.5 20H14M10 8l-4 4 4 4M6.5 12H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mlabel">লগআউট</span><span class="chev">›</span>
+      </button>
     </div>
   </section>
 
@@ -603,7 +768,7 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
 
       <h2>গ্যালারি, প্রিয় আর বাছাই</h2>
       <ul>
-        <li><b>গ্যালারি</b> ভিউতে ছবি-ভিডিও মোবাইল গ্যালারির মতো সারি সারি দেখাবে, তারিখ অনুযায়ী ভাগ করা। ছবিতে চাপ দিলে বড় হয়ে খুলবে — <b>আঙুল দিয়ে ডানে-বাঁয়ে টানলে (সোয়াইপ)</b> আগের-পরের ছবি আসবে, দুবার চাপ দিলে বা দুই আঙুলে টানলে জুম হবে।</li>
+        <li>হোম পর্দাটাই <b>গ্যালারি</b>: ছবি-ভিডিও মোবাইল গ্যালারির মতো সারি সারি দেখাবে, তারিখ অনুযায়ী ভাগ করা, ভিডিওর গায়ে সময় লেখা থাকবে। ছবিতে চাপ দিলে বড় হয়ে খুলবে — <b>আঙুল দিয়ে ডানে-বাঁয়ে টানলে (সোয়াইপ)</b> আগের-পরের ছবি আসবে, দুবার চাপ দিলে বা দুই আঙুলে টানলে জুম হবে।</li>
         <li>ছবির কার্ডে ফাঁকা আইকনের বদলে <b>আসল ছবিটাই</b> ছোট করে দেখাবে। প্রথমবার আসতে একটু সময় লাগতে পারে (ছবি আসার সময় ঘূর্ণি দেখাবে), তারপর মনে থাকবে বলে সঙ্গে সঙ্গে আসবে।</li>
         <li>ফাইলের গায়ের <b>☆</b> চাপলে প্রিয় হবে, উপরের <b>★ প্রিয়</b> বাটনে শুধু প্রিয়গুলো দেখা যাবে।</li>
         <li><b>বেছে নাও</b> চাপলে অনেকগুলো ফাইল একসঙ্গে বেছে ফোল্ডারে সরানো, প্রিয় করা বা মোছা যায়।</li>
@@ -615,22 +780,28 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
 
       <h2>ফোল্ডারের ভেতরে ফোল্ডার</h2>
       <ul>
-        <li>ফোল্ডারের ভেতরে ঢুকে <b>+ নতুন → নতুন ফোল্ডার</b> চাপলেই ওই ফোল্ডারের ভেতরে আরেকটা ফোল্ডার হবে। এভাবে <b>যত গভীর চাও</b> বানাতে পারো — ফোল্ডারের ভেতরে ফোল্ডার, তার ভেতরেও ফোল্ডার।</li>
-        <li>উপরে পথ দেখাবে, যেমন <b>আমার ড্রাইভ › পড়াশোনা › গণিত › অধ্যায় ১</b>। যেকোনো নামে চাপ দিলেই সেই ফোল্ডারে ফিরে যাবে। <b>↑ উপরে</b> চাপলে এক ধাপ উপরে উঠবে।</li>
+        <li>ফোল্ডারের ভেতরে ঢুকে <b>আপলোড → নতুন ফোল্ডার</b> চাপলেই ওই ফোল্ডারের ভেতরে আরেকটা ফোল্ডার হবে। এভাবে <b>যত গভীর চাও</b> বানাতে পারো — ফোল্ডারের ভেতরে ফোল্ডার, তার ভেতরেও ফোল্ডার।</li>
+        <li>উপরে পথ দেখাবে, যেমন <b>ফাইল › পড়াশোনা › গণিত › অধ্যায় ১</b>। যেকোনো নামে চাপ দিলেই সেই ফোল্ডারে ফিরে যাবে। <b>↑ উপরে</b> চাপলে এক ধাপ উপরে উঠবে।</li>
         <li>কোনো ফোল্ডারে ঢুকলে শুধু তার <b>ঠিক ভেতরের</b> ফোল্ডার আর ফাইল দেখাবে, গভীরেরগুলো নয়।</li>
         <li>ফোল্ডারের <b>নাম বদলালে</b> ভেতরের সব ফোল্ডার আর ফাইলের লেবেল একসঙ্গে বদলে যাবে।</li>
         <li>ফোল্ডার <b>মুছলে ফাইল মুছবে না</b> — ফাইল আর ভেতরের ফোল্ডারগুলো এক ধাপ উপরের ফোল্ডারে উঠে যাবে।</li>
         <li>খালি ফোল্ডার এই ব্রাউজারেই মনে থাকে। ওতে একটা ফাইল রাখলেই অন্য ফোন/কম্পিউটারেও দেখা যাবে।</li>
       </ul>
 
-      <h2>Drive-এর মতো আর যা যা আছে</h2>
+      <h2>নিচের তিনটা ট্যাব</h2>
       <ul>
-        <li><b>+ নতুন</b> বাটনে ফাইল আপলোড, পুরো ফোল্ডার আপলোড (কম্পিউটারে) আর নতুন ফোল্ডার — সব এক জায়গায়।</li>
-        <li><b>সাম্প্রতিক</b>-এ সব ফোল্ডার মিলিয়ে সবচেয়ে নতুন ফাইলগুলো আগে দেখাবে। <b>★ প্রিয়</b>-তে শুধু প্রিয় করা ফাইল।</li>
+        <li><b>গ্যালারি</b> — হোম পর্দা। ছবি-ভিডিও তারিখ অনুযায়ী সারি সারি দেখাবে, উপরে খোঁজার বাক্স আর আপলোড বাটন। ছবিতে চাপ দিলেই বড় হয়ে খুলবে।</li>
+        <li><b>ফাইল</b> — সব ফাইল আর ফোল্ডার, ছবি/ভিডিও/ফাইল ভাগ, সাজানো আর অনেকগুলো একসঙ্গে বেছে নেওয়ার কাজ এখানে।</li>
+        <li><b>মেনু</b> — প্রিয়, সাম্প্রতিক, ফোল্ডারসমূহ, হিসাব, সহজ গাইড আর লগআউট এখানে।</li>
+      </ul>
+      <h2>আর যা যা আছে</h2>
+      <ul>
+        <li><b>আপলোড</b> বাটনে (নিচে ডানদিকে, আর উপরে বাঁদিকের গোল বাটনেও) ফাইল আপলোড, পুরো ফোল্ডার আপলোড (কম্পিউটারে) আর নতুন ফোল্ডার — সব এক জায়গায়।</li>
+        <li><b>মেনু → সাম্প্রতিক</b>-এ সব ফোল্ডার মিলিয়ে সবচেয়ে নতুন ফাইলগুলো আগে দেখাবে। <b>মেনু → প্রিয়</b>-তে শুধু প্রিয় করা ফাইল।</li>
         <li>প্রতিটা ফাইলের <b>⋮</b> বাটনে সব কাজ: খোলো, ডাউনলোড, বিস্তারিত, নাম বদলাও, ফোল্ডারে সরাও, প্রিয়, <b>কপি বানাও</b>, মুছো।</li>
         <li><b>কপি বানাও</b> চাপলে একই ফাইলের আরেকটা কপি Saved Messages-এ জমা হবে, নামের শেষে “(কপি)” লেখা থাকবে। বড় ফাইলে কপি হতে সময় লাগবে, কারণ ফাইলটা নামিয়ে আবার ওঠাতে হয়।</li>
         <li><b>বিস্তারিত</b>-তে ফাইলের নাম, আসল নাম, ধরন, আকার, তারিখ আর কোন ফোল্ডারে আছে — সব দেখা যাবে।</li>
-        <li><b>হিসাব</b>-এ দেখাবে লোড হওয়া ফাইলগুলোর মোট আকার, ছবি-ভিডিও-ফাইল আলাদা করে, আর সবচেয়ে বড় ফাইলগুলো। টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না, তাই এখানে “কতটুকু বাকি” বলে কিছু নেই।</li>
+        <li><b>মেনু</b>-তে হিসাবের সারাংশ, আর <b>মেনু → হিসাব</b>-এ দেখাবে লোড হওয়া ফাইলগুলোর মোট আকার, ছবি-ভিডিও-ফাইল আলাদা করে, আর সবচেয়ে বড় ফাইলগুলো। টেলিগ্রামে নির্দিষ্ট জায়গার সীমা দেখানো হয় না, তাই এখানে “কতটুকু বাকি” বলে কিছু নেই।</li>
         <li>উপরের <b>খোঁজার বাক্সে</b> নাম লিখলে সব ফোল্ডারে একসঙ্গে খুঁজবে।</li>
       </ul>
 
@@ -693,13 +864,23 @@ body.bulk-open #toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),va
 
 </div><!-- layout -->
 
-<button class="fab" id="newBtnFab" type="button"><span class="plus">+</span> নতুন</button>
+<button class="fab" id="newBtnFab" type="button">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5v-9m0 0L8 10.5M12 6.5l4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 19.5h13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+  আপলোড
+</button>
 <nav class="bottomnav" id="bottomNav" aria-label="মূল মেনু">
-  <button class="bn-item" data-nav="drive" type="button"><span class="nic">🏠</span>হোম</button>
-  <button class="bn-item" data-nav="recent" type="button"><span class="nic">🕐</span>সাম্প্রতিক</button>
-  <button class="bn-item" data-nav="starred" type="button"><span class="nic">★</span>প্রিয়</button>
-  <button class="bn-item" data-nav="folders" type="button"><span class="nic">📁</span>ফোল্ডার</button>
-  <button class="bn-item" data-nav="gallery" type="button"><span class="nic">🖼️</span>গ্যালারি</button>
+  <button class="bn-item" data-nav="gallery" type="button">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="m5 17.5 4.5-4 3 2.6 3-3.1 3.5 3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    গ্যালারি
+  </button>
+  <button class="bn-item" data-nav="drive" type="button">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V7.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+    ফাইল
+  </button>
+  <button class="bn-item" data-nav="menu" type="button">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    মেনু
+  </button>
 </nav>
 
 <!-- bulk action bar -->
@@ -829,9 +1010,9 @@ var items = [];           /* {msg,id,name,originalName,displayName,folder,fav,ca
 var folders = [];
 var offsetId = 0, exhausted = false, searchMode = false, currentFilter = "all";
 var viewFolder = "";      /* ফোল্ডারের পুরো পথ: "" = মূল (আমার ড্রাইভ), "A/B/C" = গভীরের ফোল্ডার */
-var navView = "drive";    /* drive | recent | starred | folders | gallery | storage | guide */
-var viewMode = lsGet(LS.view) || "grid";
-if(["grid","list","gallery"].indexOf(viewMode) < 0) viewMode = "grid";
+var navView = "gallery";  /* gallery(হোম) | drive(ফাইল) | menu | recent | starred | folders | storage | guide */
+var viewMode = lsGet(LS.view) || "gallery";
+if(["grid","list","gallery"].indexOf(viewMode) < 0) viewMode = "gallery";
 var sortMode = lsGet(LS.sort) || "new";
 if(["new","old","name","big","small"].indexOf(sortMode) < 0) sortMode = "new";
 var selectMode = false, selected = {};
@@ -965,28 +1146,37 @@ function registerFolder(path){
 }
 
 /* ---------- nav (Drive-ধাঁচের মেনু) ---------- */
-function showTab(guide){
-  $("panelFiles").hidden = guide;
-  $("panelGuide").hidden = !guide;
+function showPanel(name){
+  $("panelFiles").hidden = name !== "files";
+  $("panelGuide").hidden = name !== "guide";
+  $("panelMenu").hidden = name !== "menu";
 }
+function showTab(guide){ showPanel(guide ? "guide" : "files"); }
 function syncNav(){
+  document.body.setAttribute("data-view", navView);
+  var menuViews = ["menu","starred","recent","folders","storage","guide"];
   Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
-    b.classList.toggle("active", b.getAttribute("data-nav") === navView);
+    var v = b.getAttribute("data-nav");
+    b.classList.toggle("active", v === navView ||
+      (v === "menu" && menuViews.indexOf(navView) >= 0));
   });
 }
 function setNav(view){
   if(view === "more"){ moreSheet(); return; }
   navView = view;
-  if(view === "guide"){ showTab(true); syncNav(); window.scrollTo(0, 0); return; }
-  showTab(false);
-  if(searchMode){ searchMode = false; $("searchInput").value = ""; refreshList(); }
+  if(view === "guide"){ showPanel("guide"); syncNav(); window.scrollTo(0, 0); return; }
+  if(view === "menu"){ showPanel("menu"); renderMenu(); syncNav(); window.scrollTo(0, 0); return; }
+  showPanel("files");
+  if(searchMode){ searchMode = false; $("searchInput").value = ""; syncSearchClear(); refreshList(); }
   if(view === "drive"){ viewFolder = ""; currentFilter = "all"; syncChips();
     if(viewMode === "gallery"){ viewMode = "grid"; lsSet(LS.view, viewMode); syncViewSeg(); } }
   if(view === "recent"){ currentFilter = "all"; syncChips();
     if(viewMode === "gallery"){ viewMode = "list"; lsSet(LS.view, viewMode); syncViewSeg(); } }
   if(view === "starred"){ currentFilter = "fav"; syncChips();
     if(viewMode === "gallery"){ viewMode = "grid"; lsSet(LS.view, viewMode); syncViewSeg(); } }
-  if(view === "gallery"){ viewMode = "gallery"; lsSet(LS.view, viewMode); syncViewSeg(); }
+  if(view === "folders" && viewMode === "gallery"){ viewMode = "grid"; lsSet(LS.view, viewMode); syncViewSeg(); }
+  if(view === "gallery"){ viewMode = "gallery"; currentFilter = "all"; syncChips();
+    lsSet(LS.view, viewMode); syncViewSeg(); }
   syncNav();
   renderList();
   window.scrollTo(0, 0);
@@ -996,7 +1186,7 @@ document.addEventListener("click", function(e){
   if(b) setNav(b.getAttribute("data-nav"));
 });
 $("guideTopBtn").addEventListener("click", function(){
-  if(client) setNav(navView === "guide" ? "drive" : "guide");
+  if(client) setNav(navView === "guide" ? "gallery" : "guide");
   else { var g = $("panelGuide").hidden; showTab(g); window.scrollTo(0, 0); }
 });
 function moreSheet(){
@@ -1020,9 +1210,13 @@ function moreSheet(){
 }
 function newSheet(){
   if(!client){ toast("আগে টেলিগ্রামে লগইন করো।"); return; }
+  if(navView === "menu" || navView === "guide"){
+    navView = "gallery"; viewMode = "gallery"; lsSet(LS.view, viewMode);
+    syncViewSeg(); showPanel("files"); syncNav(); renderList();
+  }
   var dest = navView === "drive" ? viewFolder : "";
   openDialog(function(content, actions){
-    content.appendChild(el("h2", null, "নতুন"));
+    content.appendChild(el("h2", null, "আপলোড"));
     content.appendChild(el("p", "muted", dest
       ? "আপলোড হবে “" + folderPretty(dest) + "” ফোল্ডারে।"
       : "আপলোড হবে আমার ড্রাইভে (মূলে)।"));
@@ -1046,6 +1240,12 @@ function newSheet(){
 }
 $("newBtnSide").addEventListener("click", newSheet);
 $("newBtnFab").addEventListener("click", newSheet);
+$("topUploadBtn").addEventListener("click", newSheet);
+$("menuLogoutBtn").addEventListener("click", function(){ $("logoutBtn").click(); });
+$("menuRefreshBtn").addEventListener("click", function(){
+  searchMode = false; $("searchInput").value = ""; syncSearchClear();
+  setNav("gallery"); refreshList();
+});
 
 /* ---------- dialog ---------- */
 var modalCleanup = null;
@@ -1245,7 +1445,9 @@ async function enterCloud(){
   $("logoutBtn").hidden = false;
   document.body.classList.add("logged-in");
   $("searchWrap").hidden = false; $("topSpacer").hidden = true;
-  navView = "drive"; viewFolder = ""; showTab(false); syncNav();
+  navView = "gallery"; viewFolder = ""; viewMode = "gallery"; currentFilter = "all";
+  lsSet(LS.view, viewMode); syncChips(); syncViewSeg();
+  showPanel("files"); syncNav(); renderMenu();
   saveSession();
   await refreshList();
 }
@@ -1263,7 +1465,8 @@ $("logoutBtn").addEventListener("click", function(){
       thumbQueue = []; thumbPending.clear();
       if(thumbObserver) thumbObserver.disconnect();
       client = null; items = []; folders = []; offsetId = 0; exhausted = false;
-      searchMode = false; viewFolder = ""; navView = "drive"; selectMode = false; selected = {};
+      searchMode = false; viewFolder = ""; navView = "gallery"; viewMode = "gallery";
+      selectMode = false; selected = {}; syncSearchClear();
       document.body.classList.remove("logged-in");
       $("searchWrap").hidden = true; $("topSpacer").hidden = false;
       currentFilter = "all";
@@ -1385,7 +1588,7 @@ async function ensureAllLoaded(onProgress){
 }
 
 $("refreshBtn").addEventListener("click", function(){
-  searchMode = false; $("searchInput").value = ""; refreshList();
+  searchMode = false; $("searchInput").value = ""; syncSearchClear(); refreshList();
 });
 $("loadMoreBtn").addEventListener("click", async function(){
   if(loading) return; loading = true; this.disabled = true; this.textContent = "লোড হচ্ছে…";
@@ -1400,12 +1603,31 @@ $("loadMoreBtn").addEventListener("click", async function(){
 });
 
 async function doSearch(){
+  if(navView === "menu" || navView === "guide"){
+    navView = "gallery"; viewMode = "gallery"; lsSet(LS.view, viewMode);
+    syncViewSeg(); showPanel("files"); syncNav();
+  }
   var q = $("searchInput").value.trim();
   searchMode = !!q;
   await refreshList();
 }
 $("searchBtn").addEventListener("click", doSearch);
 $("searchInput").addEventListener("keydown", function(e){ if(e.key === "Enter") doSearch(); });
+function syncSearchClear(){
+  $("searchClear").classList.toggle("show", !!$("searchInput").value);
+}
+var searchTimer = null;
+$("searchInput").addEventListener("input", function(){
+  syncSearchClear();
+  if(searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(function attempt(){
+    if(loading){ searchTimer = setTimeout(attempt, 600); return; }
+    doSearch();
+  }, 750);
+});
+$("searchClear").addEventListener("click", function(){
+  $("searchInput").value = ""; syncSearchClear(); doSearch();
+});
 
 function syncChips(){
   Array.prototype.forEach.call($("chips").querySelectorAll(".chip"), function(c){
@@ -1861,7 +2083,7 @@ function renderSummary(){
       bn(b.count) + "টা ফাইল • " + fmtSize(b.total) +
       (exhausted ? "" : " (লোড হওয়া)")));
   }
-  box.hidden = !(navView === "storage" || (navView === "drive" && !viewFolder && !searchMode));
+  box.hidden = navView !== "storage";
   if(box.hidden) return;
   box.innerHTML = "";
   var head = el("div");
@@ -1902,6 +2124,39 @@ function renderSummary(){
     box.appendChild(btn);
   }
 }
+function renderMenu(){
+  var nameEl = $("menuAccountName"), subEl = $("menuAccountSub"),
+      avEl = $("menuAvatar"), box = $("menuStorage");
+  if(!nameEl || !box) return;
+  var status = $("statusText").textContent || "";
+  var name = status.replace(/^যুক্ত আছো\s*—\s*/, "").trim();
+  if(!name || name === "যুক্ত আছো") name = "টেলিগ্রাম অ্যাকাউন্ট";
+  nameEl.textContent = name;
+  avEl.textContent = name.charAt(0) || "?";
+  var phone = phoneNumber || lsGet(LS.phone);
+  subEl.textContent = (phone ? phone + " • " : "") + "ফাইল থাকে তোমার Saved Messages-এ";
+  box.innerHTML = "";
+  if(!client){
+    box.appendChild(el("div", "muted", "লগইন করলে এখানে ফাইলের হিসাব দেখাবে।"));
+    return;
+  }
+  var b = storageBreakdown(items);
+  var head = el("div");
+  head.appendChild(el("b", null, "মোট " + bn(b.count) + "টা ফাইল • " + fmtSize(b.total)));
+  head.appendChild(document.createTextNode(exhausted ? "" : " (লোড হওয়া)"));
+  box.appendChild(head);
+  box.appendChild(storageBarEl(b));
+  var legend = el("div", "legend");
+  [["seg-photo","ছবি",b.photo],["seg-video","ভিডিও",b.video],["seg-file","ফাইল",b.file]]
+  .forEach(function(row){
+    var item = el("span");
+    item.appendChild(el("span", "sw " + row[0]));
+    item.appendChild(document.createTextNode(row[1] + " " + bn(row[2].n) + "টা • " + fmtSize(row[2].size)));
+    legend.appendChild(item);
+  });
+  legend.appendChild(el("span", null, "★ প্রিয় " + bn(b.favs) + "টা"));
+  box.appendChild(legend);
+}
 function renderBulkBar(){
   var bar = $("bulkBar");
   var show = selectMode && !!client;
@@ -1933,7 +2188,7 @@ function renderBreadcrumb(loadingText){
     return;
   }
   if(navView === "drive"){
-    crumb("আমার ড্রাইভ", function(){ openFolder(""); }, !viewFolder);
+    crumb("ফাইল", function(){ openFolder(""); }, !viewFolder);
     if(viewFolder){
       var parts = viewFolder.split("/"), acc = "";
       parts.forEach(function(part, i){
@@ -1955,6 +2210,9 @@ function renderBreadcrumb(loadingText){
   crumb(titles[navView] || "আমার ড্রাইভ", null, true);
 }
 function renderList(loadingText){
+  document.body.setAttribute("data-view", navView);
+  $("resultCount").classList.toggle("loading", !!loadingText);
+  if(!$("panelMenu").hidden) renderMenu();
   renderFolders();
   renderSummary();
   renderBulkBar();
@@ -1995,16 +2253,16 @@ function renderList(loadingText){
     $("emptyText").textContent = q
       ? "“" + q + "” নামে কিছু পাওয়া যায়নি। নামটা ঠিক লিখেছো কিনা দেখো, বা “আবার লোড” চেপে সব ফাইল দেখো।"
       : navView === "recent"
-        ? "এখনো কোনো ফাইল নেই। + নতুন বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।"
+        ? "এখনো কোনো ফাইল নেই। নিচের আপলোড বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।"
         : navView === "starred" || currentFilter === "fav"
           ? "এখনো কোনো ফাইল প্রিয় করা হয়নি। ফাইলের গায়ের ☆ বা ⋮ মেনু থেকে প্রিয় করা যায়।"
           : viewMode === "gallery"
-            ? "এখানে ছবি বা ভিডিও নেই। ছবি আপলোড করলে গ্যালারিতে দেখা যাবে।"
+            ? "এখানে এখনো ছবি বা ভিডিও নেই। নিচের আপলোড বাটনে চাপ দিয়ে ছবি আপলোড করলেই এখানে দেখা যাবে।"
             : viewFolder
-              ? "“" + folderPretty(viewFolder) + "” ফোল্ডারটা খালি। + নতুন থেকে আপলোড করলে ফাইল এই ফোল্ডারেই যাবে, বা অন্য ফাইলের ⋮ মেনু থেকে এখানে সরাও।"
+              ? "“" + folderPretty(viewFolder) + "” ফোল্ডারটা খালি। আপলোড বাটন থেকে আপলোড করলে ফাইল এই ফোল্ডারেই যাবে, বা অন্য ফাইলের ⋮ মেনু থেকে এখানে সরাও।"
               : currentFilter !== "all"
                 ? "এই ভাগে এখনো কিছু নেই। “আরো পুরনো ফাইল দেখাও” চাপলে আগেরগুলোও খুঁজে দেখবে।"
-                : "এখনো কোনো ফাইল নেই। + নতুন বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।";
+                : "এখনো কোনো ফাইল নেই। নিচের আপলোড বাটনে চাপ দিয়ে প্রথম ফাইলটা আপলোড করো।";
   }
   $("loadMoreBtn").hidden = exhausted || !!loadingText || !client || navView === "folders";
 
@@ -2069,8 +2327,15 @@ function thumbContent(it, thumbEl, gallery){
     }
   }
   if(it.type === "video"){
-    thumbEl.appendChild(el("span", gallery ? "gplay" : "play", "▶"));
-    if(it.duration) thumbEl.appendChild(el("span", "dur", fmtDur(it.duration)));
+    if(gallery){
+      var badge = el("span", "vbadge");
+      badge.appendChild(el("span", "tri", "▶"));
+      if(it.duration) badge.appendChild(document.createTextNode(fmtDur(it.duration)));
+      thumbEl.appendChild(badge);
+    }else{
+      thumbEl.appendChild(el("span", "play", "▶"));
+      if(it.duration) thumbEl.appendChild(el("span", "dur", fmtDur(it.duration)));
+    }
   }
 }
 function fileCard(it){
@@ -2153,7 +2418,6 @@ function renderGallery(container, visible){
     cell.type = "button";
     cell.setAttribute("aria-label", it.name);
     thumbContent(it, cell, true);
-    if(it.fav && !selectMode) cell.appendChild(el("span", "gfav", "★"));
     if(selectMode) cell.appendChild(el("span", "check", selected[it.id] ? "✓" : ""));
     cell.addEventListener("click", function(){
       if(selectMode) toggleSelect(it);
